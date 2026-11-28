@@ -1,0 +1,1276 @@
+---
+import "../../styles/global.css";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+
+export const prerender = false;
+---
+
+<!doctype html>
+<html class="scroll-smooth" lang="en">
+  <head>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Multi-Model AI Workspace Program | Sky States LLC</title>
+    <meta
+      name="description"
+      content="Learn to use different AI models together to build useful applications. 6-Month practical, hands-on program covering OpenAI GPT, Claude, Gemini, Llama, DeepSeek, model routing, n8n, and FastAPI."
+    />
+    <meta
+      name="keywords"
+      content="Multi-Model AI, AI Workspace, OpenAI, Claude, Gemini, Llama, DeepSeek, Model Routing, n8n, FastAPI, Embeddings, RAG"
+    />
+    <link rel="canonical" href="https://skystates.us/programs/multi-model-ai" />
+    <meta property="og:title" content="Multi-Model AI Workspace Program | Sky States" />
+    <meta
+      property="og:description"
+      content="Compare AI models, choose the right one for a task, connect information, automate steps, and build an AI-powered application."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Geist:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(16px);
+      }
+      .ambient-shadow {
+        box-shadow: 0 10px 30px -5px rgba(15, 29, 37, 0.05);
+      }
+    </style>
+  </head>
+  <body class="bg-[#f8fafc] text-slate-800 font-sans overflow-x-hidden antialiased">
+    <Header />
+
+    <main class="mt-16 md:mt-20">
+      
+  <!-- HERO SECTION --><section
+  class="px-5 sm:px-10 lg:px-[72px] pt-6 pb-20 flex flex-col bg-white text-[#0a1628] antialiased"
+  style="
+    background:
+      radial-gradient(45% 55% at 85% 45%, #e3f3fd 0%, transparent 70%),
+      linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+  "
+>
+  <!-- Top Navbar -->
+  
+  <!-- Main 2-Column Grid -->
+  <div class="mx-auto w-full max-w-[1200px] grid grid-cols-1 lg:grid-cols-[1.02fr_1.08fr] gap-8 lg:gap-[56px] items-center">
+    <!-- Left Column -->
+    <div>
+      <span class="inline-flex items-center gap-2.5 bg-[#eef7fd] border border-[#d5ebf8] rounded-full px-[18px] py-[9px] text-[13px] font-bold tracking-[0.08em] uppercase text-[#0a78cc]">
+        <span class="w-2 h-2 rounded-full bg-[#0a9fdc]"></span>
+        AI Specialized Program
+      </span>
+
+      <h1 class="mt-[26px] text-[34px] sm:text-[46px] lg:text-[56px] leading-[1.08] tracking-[-0.03em] font-extrabold text-[#0b2e5c]">
+        Multi-Model AI Workspace
+        <span class="block mt-2.5 text-[26px] sm:text-[34px] lg:text-[40px] leading-[1.18] tracking-[-0.02em] font-bold text-[#0a9fdc]">
+          Build with 100+ AI models in one subscription
+        </span>
+      </h1>
+
+      <p class="mt-[22px] max-w-[580px] text-[17px] leading-[1.7] text-[#4b5b70]">
+        Learn to use different AI models together to build useful applications. Compare OpenAI, Claude,
+        Gemini and open-weight models, route each task to the right one, connect your documents, and
+        automate workflows through guided, hands-on learning.
+      </p>
+
+      <!-- Feature Grid -->
+      <div class="mt-[30px] grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-7 max-w-[580px]">
+        <div class="flex items-center gap-3 text-[15px] font-semibold text-[#0a1628]">
+          <svg class="w-[22px] h-[22px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="#0a9fdc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" /><path d="M8 12.5l2.7 2.6L16 9.5" />
+          </svg>
+          6-Month Practical Program
+        </div>
+
+        <div class="flex items-center gap-3 text-[15px] font-semibold text-[#0a1628]">
+          <svg class="w-[22px] h-[22px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="#0a9fdc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" /><path d="M8 12.5l2.7 2.6L16 9.5" />
+          </svg>
+          Guided, Hands-On Learning
+        </div>
+
+        <div class="flex items-center gap-3 text-[15px] font-semibold text-[#0a1628]">
+          <svg class="w-[22px] h-[22px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="#0a9fdc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" /><path d="M8 12.5l2.7 2.6L16 9.5" />
+          </svg>
+          Multi-Model Capstone Dashboard
+        </div>
+
+        <div class="flex items-center gap-3 text-[15px] font-semibold text-[#0a1628]">
+          <svg class="w-[22px] h-[22px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="#0a9fdc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" /><path d="M8 12.5l2.7 2.6L16 9.5" />
+          </svg>
+          AI Platform Credits Included
+        </div>
+
+        <div class="flex items-center gap-3 text-[15px] font-semibold text-[#0a1628]">
+          <svg class="w-[22px] h-[22px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="#0a9fdc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" /><path d="M8 12.5l2.7 2.6L16 9.5" />
+          </svg>
+          Portfolio Review &amp; Mock Interviews
+        </div>
+
+        <div class="flex items-center gap-3 text-[15px] font-semibold text-[#0a1628]">
+          <svg class="w-[22px] h-[22px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="#0a9fdc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" /><path d="M8 12.5l2.7 2.6L16 9.5" />
+          </svg>
+          Compare · Connect · Automate · Build
+        </div>
+      </div>
+
+      <!-- CTAs -->
+      <div class="mt-9 flex gap-3.5 flex-wrap">
+        <a
+          class="inline-flex items-center gap-2.5 bg-[#0b2e5c] hover:bg-[#082245] text-white font-semibold text-base px-7 py-[15px] rounded-[10px] shadow-[0_10px_24px_rgba(11,46,92,0.22)] transition-colors"
+          href="#apply"
+        >
+          Start building
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+        <a
+          class="inline-flex items-center gap-2.5 text-[#0b2e5c] hover:bg-[#f7fbff] font-semibold text-base px-6 py-3.5 rounded-[10px] border border-[#0b2e5c]/12 bg-white transition-colors"
+          href="#curriculum"
+        >
+          View curriculum
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Visual Card (Slightly Larger + Real ChatGPT & Model Icons) -->
+    <div class="relative rounded-[24px] p-4 sm:p-5 bg-white border border-[#0b2e5c]/12 shadow-[0_30px_70px_rgba(11,46,92,0.14)] lg:scale-[1.03]">
+      <div
+        class="rounded-[16px] aspect-[16/11.2] relative overflow-hidden grid place-items-center"
+        style="background: radial-gradient(60% 60% at 50% 45%, #1d6fb8 0%, #0b2e5c 55%, #071a35 100%);"
+      >
+        <!-- Subtle Grid Overlay -->
+        <div
+          class="absolute inset-0"
+          style="
+            background-image:
+              linear-gradient(rgba(120,200,255,0.12) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(120,200,255,0.12) 1px, transparent 1px);
+            background-size: 36px 36px;
+          "
+        ></div>
+
+        <!-- Connecting Lines -->
+        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 400 275" preserveAspectRatio="none" aria-hidden="true">
+          <g stroke="rgba(127,216,255,0.55)" stroke-width="1.5" fill="none">
+            <line x1="92" y1="62" x2="200" y2="137" />
+            <line x1="308" y1="62" x2="200" y2="137" />
+            <line x1="74" y1="145" x2="200" y2="137" />
+            <line x1="326" y1="145" x2="200" y2="137" />
+            <line x1="286" y1="212" x2="200" y2="137" />
+          </g>
+        </svg>
+
+        <!-- Center Hub -->
+        <div
+          class="relative w-[124px] h-[124px] sm:w-[164px] sm:h-[164px] rounded-full grid place-items-center text-white font-extrabold text-[13px] sm:text-[16px] tracking-[0.06em] text-center leading-[1.2]"
+          style="
+            background: radial-gradient(circle at 35% 30%, #7fd8ff, #0a78cc 60%, #0b2e5c);
+            box-shadow: 0 0 65px rgba(42,164,236,0.65), inset 0 0 32px rgba(255,255,255,0.25);
+          "
+        >
+          MULTI-<br />MODEL<br />HUB
+        </div>
+
+        <!-- Top-Left: Real ChatGPT / OpenAI Swirl Icon -->
+        <div
+          title="ChatGPT / OpenAI"
+          class="absolute top-[13%] left-[17%] w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white grid place-items-center shadow-[0_10px_24px_rgba(0,0,0,0.32)] ring-2 ring-white/85"
+        >
+          <svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="#10a37f">
+            <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8401-3.3697v2.3321a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" />
+          </svg>
+        </div>
+
+        <!-- Top-Right: Gemini -->
+        <div
+          title="Google Gemini"
+          class="absolute top-[13%] right-[17%] w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white grid place-items-center shadow-[0_10px_24px_rgba(0,0,0,0.32)] ring-2 ring-white/85"
+        >
+          <svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24">
+            <defs>
+              <linearGradient id="hubGeminiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4285f4" />
+                <stop offset="55%" stop-color="#7c6cf0" />
+                <stop offset="100%" stop-color="#d96570" />
+              </linearGradient>
+            </defs>
+            <path d="M12 2C12.7 8.2 15.8 11.3 22 12C15.8 12.7 12.7 15.8 12 22C11.3 15.8 8.2 12.7 2 12C8.2 11.3 11.3 8.2 12 2Z" fill="url(#hubGeminiGrad)" />
+          </svg>
+        </div>
+
+        <!-- Mid-Left: RAG Knowledge Base -->
+        <div
+          title="RAG Knowledge Base"
+          class="absolute top-[44%] left-[11%] w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white grid place-items-center shadow-[0_10px_24px_rgba(0,0,0,0.32)] ring-2 ring-white/85"
+        >
+          <svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none" stroke="#0b2e5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="6" rx="7" ry="3" />
+            <path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6" />
+            <path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" />
+          </svg>
+        </div>
+
+        <!-- Mid-Right: n8n Workflow Automation -->
+        <div
+          title="n8n Workflow Automation"
+          class="absolute top-[44%] right-[12%] w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white grid place-items-center shadow-[0_10px_24px_rgba(0,0,0,0.32)] ring-2 ring-white/85"
+        >
+          <svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none" stroke="#ea4b71" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="5.5" cy="14" r="2.5" />
+            <circle cx="12.5" cy="10" r="2.5" />
+            <circle cx="18.5" cy="14" r="2.5" />
+            <path d="M7.8 12.7l2.4-1.4M14.8 11.3l1.5 1" />
+          </svg>
+        </div>
+
+        <!-- Bottom-Right: Meta Llama -->
+        <div
+          title="Meta Llama"
+          class="absolute bottom-[13%] right-[20%] w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white grid place-items-center shadow-[0_10px_24px_rgba(0,0,0,0.32)] ring-2 ring-white/85"
+        >
+          <svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none" stroke="#0668e1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 12c0-3 1.5-5.5 3.6-5.5 2.1 0 2.9 2.7 3.9 5.5 1-2.8 1.8-5.5 3.9-5.5 2.1 0 3.6 2.5 3.6 5.5s-1.5 5.5-3.6 5.5c-2.1 0-2.9-2.7-3.9-5.5-1 2.8-1.8 5.5-3.9 5.5-2.1 0-3.6-2.5-3.6-5.5Z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Floating Stat Card -->
+      <div class="absolute left-3 lg:-left-[26px] bottom-[26px] bg-white/95 backdrop-blur-[10px] border border-[#0b2e5c]/12 rounded-2xl py-[18px] px-[22px] w-[265px] shadow-[0_18px_40px_rgba(11,46,92,0.18)]">
+        <div class="flex items-center gap-3">
+          <div class="w-[38px] h-[38px] rounded-[10px] bg-[#eaf6fd] grid place-items-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#0a78cc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 17l6-6 4 4 8-8" />
+              <path d="M15 7h6v6" />
+            </svg>
+          </div>
+          <div class="text-[34px] font-extrabold text-[#0b2e5c] tracking-[-0.02em] leading-none">100+</div>
+        </div>
+        <p class="mt-1.5 text-[13px] text-[#4b5b70] leading-[1.4]">
+          AI models accessible through one subscription, with platform credits for practice.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+      <!-- QUICK INFO BAR -->
+      <section class="py-6 bg-slate-50 border-b border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-1 md:grid-cols-3 gap-6 text-center md:text-left">
+          <div class="flex items-center gap-4 justify-center md:justify-start">
+            <div class="w-12 h-12 bg-sky-100/70 rounded-xl flex items-center justify-center text-sky-700 flex-shrink-0">
+              <span class="material-symbols-outlined text-2xl">schedule</span>
+            </div>
+            <div>
+              <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Duration</p>
+              <h4 class="text-base font-bold text-slate-900">6 Months Practical</h4>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 justify-center md:justify-start border-t md:border-t-0 md:border-x border-slate-200 py-3 md:py-0 md:px-8">
+            <div class="w-12 h-12 bg-sky-100/70 rounded-xl flex items-center justify-center text-sky-700 flex-shrink-0">
+              <span class="material-symbols-outlined text-2xl">school</span>
+            </div>
+            <div>
+              <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Format</p>
+              <h4 class="text-base font-bold text-slate-900">Instructor-Led & Guided Labs</h4>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 justify-center md:justify-start md:pl-4">
+            <div class="w-12 h-12 bg-sky-100/70 rounded-xl flex items-center justify-center text-sky-700 flex-shrink-0">
+              <span class="material-symbols-outlined text-2xl">rocket_launch</span>
+            </div>
+            <div>
+              <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Final Output</p>
+              <h4 class="text-base font-bold text-slate-900">Multi-Model AI Dashboard Capstone</h4>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: ABOUT & THE JOURNEY -->
+      <section class="py-16 md:py-24 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-sky-700 font-bold uppercase tracking-widest text-xs">01 | About SkyStates</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 font-['Geist',sans-serif]">
+              Practical Learning Built Around Real Workflows
+            </h2>
+           <p class="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+  The <a href="/blog/multi-model-ai-program" class="font-semibold text-sky-700 underline underline-offset-2 hover:text-sky-900">Multi-Model AI</a> Workspace Program is designed to help learners move from experimenting with individual AI models to building a practical application that combines model access, document-based answers, workflow automation and deployment.
+</p>
+          </div>
+
+          <!-- Highlight Box -->
+          <div class="mb-14 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-sky-50 to-blue-50 border border-sky-100 max-w-4xl mx-auto">
+            <h3 class="text-base sm:text-lg font-bold text-[#005a96] mb-2 flex items-center gap-2">
+              <span class="material-symbols-outlined">help</span>
+              What is a multi-model workspace?
+            </h3>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+              A workspace that lets you work with more than one AI model, compare how they respond, and choose a model that suits a particular task—balancing cost, speed, context length, and accuracy.
+            </p>
+          </div>
+
+          <!-- Journey at a glance (5 Cards) -->
+          <h3 class="text-center font-bold text-slate-800 text-lg mb-8 uppercase tracking-wider text-xs">
+            The Journey At A Glance
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-sky-300 hover:shadow-md transition">
+              <div class="w-8 h-8 rounded-lg bg-sky-600 text-white font-bold flex items-center justify-center text-sm mb-3">1</div>
+              <h4 class="font-bold text-slate-900 text-sm">Compare models</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">See how different models respond to the exact same task.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-sky-300 hover:shadow-md transition">
+              <div class="w-8 h-8 rounded-lg bg-sky-600 text-white font-bold flex items-center justify-center text-sm mb-3">2</div>
+              <h4 class="font-bold text-slate-900 text-sm">Improve prompts</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Give models clear instructions and check output quality.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-sky-300 hover:shadow-md transition">
+              <div class="w-8 h-8 rounded-lg bg-sky-600 text-white font-bold flex items-center justify-center text-sm mb-3">3</div>
+              <h4 class="font-bold text-slate-900 text-sm">Connect info</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Let an app retrieve relevant information from documents.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-sky-300 hover:shadow-md transition">
+              <div class="w-8 h-8 rounded-lg bg-sky-600 text-white font-bold flex items-center justify-center text-sm mb-3">4</div>
+              <h4 class="font-bold text-slate-900 text-sm">Automate steps</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Connect steps and services into a repeatable process.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-sky-300 hover:shadow-md transition">
+              <div class="w-8 h-8 rounded-lg bg-sky-600 text-white font-bold flex items-center justify-center text-sm mb-3">5</div>
+              <h4 class="font-bold text-slate-900 text-sm">Deploy & demo</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Put your app online and present your capstone project.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 2: INDUSTRY OUTLOOK & METRICS -->
+      <section class="py-16 md:py-24 bg-slate-50 border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          
+          <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-sky-700 font-bold uppercase tracking-widest text-xs">Market Context</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 font-['Geist',sans-serif]">
+              AI Industry Outlook & Demand
+            </h2>
+            <p class="mt-3 text-slate-600 text-xs sm:text-sm">
+              U.S. market demand, workforce trends and related career paths • 2026 snapshot
+            </p>
+          </div>
+
+          <!-- 3 Big Stat Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm text-center">
+              <div class="text-4xl sm:text-5xl font-black text-sky-600 mb-2">~2×</div>
+              <p class="text-xs sm:text-sm font-semibold text-slate-700">
+                U.S. AI job postings have roughly doubled since 2023 <span class="text-slate-400 block font-normal text-xs mt-1">(LinkedIn, 2026)</span>
+              </p>
+            </div>
+            <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm text-center">
+              <div class="text-4xl sm:text-5xl font-black text-sky-600 mb-2">+33.5%</div>
+              <p class="text-xs sm:text-sm font-semibold text-slate-700">
+                Projected U.S. data scientist employment growth <span class="text-slate-400 block font-normal text-xs mt-1">(BLS, 2024–2034)</span>
+              </p>
+            </div>
+            <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm text-center">
+              <div class="text-4xl sm:text-5xl font-black text-sky-600 mb-2">+15.8%</div>
+              <p class="text-xs sm:text-sm font-semibold text-slate-700">
+                Projected U.S. software developer employment growth <span class="text-slate-400 block font-normal text-xs mt-1">(BLS, 2024–2034)</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Career Paths Table -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-6">
+            <div class="p-5 bg-slate-900 text-white flex items-center justify-between">
+              <h3 class="font-bold text-sm tracking-wide uppercase">Career Paths Related to This Program</h3>
+              <span class="text-xs text-slate-300">Target Roles</span>
+            </div>
+            <div class="divide-y divide-slate-100 text-xs sm:text-sm">
+              <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-2 hover:bg-slate-50 transition">
+             <span class="sm:col-span-4 font-bold text-slate-900">
+  <a href="/programs/agentic-ai" class="hover:text-sky-700 underline underline-offset-2">
+    AI Workflow / Automation Specialist
+  </a>
+</span>  <span class="sm:col-span-8 text-slate-600">Connect model calls with business tools and build repeatable AI-enabled workflows.</span>
+              </div>
+              <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-2 hover:bg-slate-50 transition">
+                <span class="sm:col-span-4 font-bold text-slate-900">Generative AI Application Developer</span>
+                <span class="sm:col-span-8 text-slate-600">Build applications using model APIs, prompts, structured outputs and application logic.</span>
+              </div>
+              <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-2 hover:bg-slate-50 transition">
+                <span class="sm:col-span-4 font-bold text-slate-900">LLM / AI Integration Engineer</span>
+                <span class="sm:col-span-8 text-slate-600">Integrate model providers into existing software and compare performance across models.</span>
+              </div>
+              <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-2 hover:bg-slate-50 transition">
+                <span class="sm:col-span-4 font-bold text-slate-900">AI Solutions / Implementation Engineer</span>
+                <span class="sm:col-span-8 text-slate-600">Configure and adapt AI-enabled solutions for specific customer or business needs.</span>
+              </div>
+              <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-2 hover:bg-slate-50 transition">
+                <span class="sm:col-span-4 font-bold text-slate-900">RAG / Document AI Developer</span>
+                <span class="sm:col-span-8 text-slate-600">Build document ingestion, retrieval and question-answering workflows using relevant context.</span>
+              </div>
+              <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-2 hover:bg-slate-50 transition">
+                <span class="sm:col-span-4 font-bold text-slate-900">AI Product Analyst / AI Business Analyst</span>
+                <span class="sm:col-span-8 text-slate-600">Translate business needs into AI use cases, test outputs and track quality or adoption.</span>
+              </div>
+              <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-2 hover:bg-slate-50 transition">
+                <span class="sm:col-span-4 font-bold text-slate-900">Junior AI/ML Engineer</span>
+                <span class="sm:col-span-8 text-slate-600">A possible longer-term path when combined with deeper Python, ML, data and deployment foundations.</span>
+              </div>
+              <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-2 hover:bg-slate-50 transition">
+                <span class="sm:col-span-4 font-bold text-slate-900">MLOps / AI Deployment Associate</span>
+           <span class="sm:col-span-8 text-slate-600">
+  Support deployment, monitoring and usage tracking; <a href="/programs/devops" class="font-semibold text-sky-700 underline underline-offset-2 hover:text-sky-900">cloud and DevOps</a> skills may also be needed.
+</span>     </div>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-400 text-center max-w-4xl mx-auto">
+            Program details reflect the supplied curriculum. Career-preparation support includes portfolio review, mock interviews and resume support; employment is not guaranteed.
+          </p>
+
+        </div>
+      </section>
+
+      <!-- SECTION 3: SIX-MONTH ROADMAP -->
+      <section class="py-16 md:py-24 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-sky-700 font-bold uppercase tracking-widest text-xs">04 | Six-Month Roadmap</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 font-['Geist',sans-serif]">
+              Each Month Adds A New Capability
+            </h2>
+            <p class="mt-3 text-slate-600 text-sm sm:text-base">
+              A structured progression from fundamentals to a production-grade multi-model system.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Month 1 -->
+            <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-sky-300 shadow-sm hover:shadow-md transition">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2.5 py-1 rounded-md">Month 1</span>
+              <h3 class="font-bold text-slate-900 text-lg mt-3">Understand & Compare AI Models</h3>
+              <p class="text-xs text-slate-600 mt-2"><strong>Focus:</strong> Try the same prompt across providers and note differences.</p>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-slate-800">
+                <span class="material-symbols-outlined text-sky-600 text-base">code</span>
+                <span>Build: Model-comparison script</span>
+              </div>
+            </div>
+
+            <!-- Month 2 -->
+            <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-sky-300 shadow-sm hover:shadow-md transition">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2.5 py-1 rounded-md">Month 2</span>
+              <h3 class="font-bold text-slate-900 text-lg mt-3">Get Better Answers From AI</h3>
+              <p class="text-xs text-slate-600 mt-2"><strong>Focus:</strong> Write reusable prompts and evaluate output quality.</p>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-slate-800">
+                <span class="material-symbols-outlined text-sky-600 text-base">code</span>
+                <span>Build: Prompt library with quality checks</span>
+              </div>
+            </div>
+
+            <!-- Month 3 -->
+            <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-sky-300 shadow-sm hover:shadow-md transition">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2.5 py-1 rounded-md">Month 3</span>
+              <h3 class="font-bold text-slate-900 text-lg mt-3">Choose a Model For Each Task</h3>
+              <p class="text-xs text-slate-600 mt-2"><strong>Focus:</strong> Set rules using speed, cost or quality, with fallback options.</p>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-slate-800">
+                <span class="material-symbols-outlined text-sky-600 text-base">code</span>
+                <span>Build: Automatic model router</span>
+              </div>
+            </div>
+
+            <!-- Month 4 -->
+            <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-sky-300 shadow-sm hover:shadow-md transition">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2.5 py-1 rounded-md">Month 4</span>
+              <h3 class="font-bold text-slate-900 text-lg mt-3">Let AI Work With Documents</h3>
+              <p class="text-xs text-slate-600 mt-2"><strong>Focus:</strong> Prepare documents and retrieve relevant information for answers.</p>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-slate-800">
+                <span class="material-symbols-outlined text-sky-600 text-base">code</span>
+                <span>Build: Document Q&A with 2+ models</span>
+              </div>
+            </div>
+
+            <!-- Month 5 -->
+            <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-sky-300 shadow-sm hover:shadow-md transition">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2.5 py-1 rounded-md">Month 5</span>
+              <h3 class="font-bold text-slate-900 text-lg mt-3">Connect AI To Workflows</h3>
+              <p class="text-xs text-slate-600 mt-2"><strong>Focus:</strong> Use n8n to connect model calls with email, spreadsheets or Slack.</p>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-slate-800">
+                <span class="material-symbols-outlined text-sky-600 text-base">code</span>
+                <span>Build: Automated workflow</span>
+              </div>
+            </div>
+
+            <!-- Month 6 -->
+            <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-sky-300 shadow-sm hover:shadow-md transition">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2.5 py-1 rounded-md">Month 6</span>
+              <h3 class="font-bold text-slate-900 text-lg mt-3">Deploy And Present</h3>
+              <p class="text-xs text-slate-600 mt-2"><strong>Focus:</strong> Deploy with FastAPI, protect API keys, and track usage.</p>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-slate-800">
+                <span class="material-symbols-outlined text-sky-600 text-base">code</span>
+                <span>Build: Deployed app & capstone demo</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 4: PROGRAM CURRICULUM (ACCORDION STYLE) -->
+      <section
+        class="py-20 max-w-4xl mx-auto px-4 md:px-gutter"
+        id="curriculum"
+      >
+        <div class="text-center mb-12">
+          <span class="text-sky-700 font-bold uppercase tracking-widest text-xs"
+            >SYLLABUS DETAILS</span
+          >
+          <h2
+            class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mt-2"
+          >
+            Program Curriculum
+          </h2>
+          <div class="w-20 h-1 bg-sky-600 mx-auto rounded-full mt-4"></div>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Module 01 -->
+          <details
+            class="group bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 transition-all duration-300"
+            open
+          >
+            <summary class="flex justify-between items-center cursor-pointer list-none">
+              <span class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-4">
+                <span class="text-sky-600 font-extrabold text-lg sm:text-xl">01</span>
+                Foundations of Multi-Model AI
+              </span>
+              <span class="material-symbols-outlined text-slate-400 group-open:text-sky-600 group-open:rotate-180 transition-transform">
+                expand_more
+              </span>
+            </summary>
+            <div class="mt-4 pt-4 border-t border-slate-100 text-slate-600 space-y-3 text-sm">
+              <p class="leading-relaxed">
+                Understand what model providers offer and learn how to test them fairly with the same task. Compare provider capabilities, latency, context lengths, and pricing structures across OpenAI, Claude, Gemini, and open-weight models.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-2">
+                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                  <span class="font-bold text-slate-800 block mb-0.5">Key Practice:</span>
+                  Set up API access, send requests, and inspect raw responses.
+                </div>
+                <div class="p-2.5 rounded-lg bg-sky-50/70 border border-sky-100">
+                  <span class="font-bold text-sky-800 block mb-0.5">Build / Outcome:</span>
+                  Comparison script sending a prompt to 3 providers with response logging.
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Model APIs</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Context Length</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Pricing & Tokens</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Benchmarking</span>
+              </div>
+            </div>
+          </details>
+
+          <!-- Module 02 -->
+          <details
+            class="group bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 transition-all duration-300"
+          >
+            <summary class="flex justify-between items-center cursor-pointer list-none">
+              <span class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-4">
+                <span class="text-sky-600 font-extrabold text-lg sm:text-xl">02</span>
+                Prompt Engineering & Output Control
+              </span>
+              <span class="material-symbols-outlined text-slate-400 group-open:text-sky-600 group-open:rotate-180 transition-transform">
+                expand_more
+              </span>
+            </summary>
+            <div class="mt-4 pt-4 border-t border-slate-100 text-slate-600 space-y-3 text-sm">
+              <p class="leading-relaxed">
+                Learn to give models clear instructions and ask for predictable, reusable outputs. Master system instructions, task framing, structured JSON schema outputs, and automated evaluation rubrics.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-2">
+                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                  <span class="font-bold text-slate-800 block mb-0.5">Key Practice:</span>
+                  Rewrite vague prompts into robust system prompts; score outputs for relevance and completeness.
+                </div>
+                <div class="p-2.5 rounded-lg bg-sky-50/70 border border-sky-100">
+                  <span class="font-bold text-sky-800 block mb-0.5">Build / Outcome:</span>
+                  Reusable prompt template library with measured quality metrics.
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">System Prompts</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Structured JSON</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Evaluation Rubrics</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Quality Scoring</span>
+              </div>
+            </div>
+          </details>
+
+          <!-- Module 03 -->
+          <details
+            class="group bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 transition-all duration-300"
+          >
+            <summary class="flex justify-between items-center cursor-pointer list-none">
+              <span class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-4">
+                <span class="text-sky-600 font-extrabold text-lg sm:text-xl">03</span>
+                Model Routing & Orchestration
+              </span>
+              <span class="material-symbols-outlined text-slate-400 group-open:text-sky-600 group-open:rotate-180 transition-transform">
+                expand_more
+              </span>
+            </summary>
+            <div class="mt-4 pt-4 border-t border-slate-100 text-slate-600 space-y-3 text-sm">
+              <p class="leading-relaxed">
+                Learn how an application can select a model dynamically based on task requirements: cost, latency, token limits, and reasoning capability. Implement intelligent fallback cascades when a provider fails or rates limit.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-2">
+                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                  <span class="font-bold text-slate-800 block mb-0.5">Key Practice:</span>
+                  Define conditional routing rules and error handling pipelines across API providers.
+                </div>
+                <div class="p-2.5 rounded-lg bg-sky-50/70 border border-sky-100">
+                  <span class="font-bold text-sky-800 block mb-0.5">Build / Outcome:</span>
+                  Automatic model router with intelligent failover and cost optimization.
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Dynamic Routing</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Fallback Logic</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Error Handling</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Cost Optimization</span>
+              </div>
+            </div>
+          </details>
+
+          <!-- Module 04 -->
+          <details
+            class="group bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 transition-all duration-300"
+          >
+            <summary class="flex justify-between items-center cursor-pointer list-none">
+              <span class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-4">
+                <span class="text-sky-600 font-extrabold text-lg sm:text-xl">04</span>
+                Retrieval & Context Management (RAG)
+              </span>
+              <span class="material-symbols-outlined text-slate-400 group-open:text-sky-600 group-open:rotate-180 transition-transform">
+                expand_more
+              </span>
+            </summary>
+            <div class="mt-4 pt-4 border-t border-slate-100 text-slate-600 space-y-3 text-sm">
+<p class="leading-relaxed">
+  Learn how an application finds and uses information from documents before generating an answer. Cover document uploading, text chunking strategies, numerical vector embeddings, semantic <a href="/blog/rag-in-cybersecurity-threat-intelligence-assistant-2027" class="font-semibold text-sky-700 underline underline-offset-2 hover:text-sky-900">retrieval</a>, and grounded multi-model QA.
+</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-2">
+                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                  <span class="font-bold text-slate-800 block mb-0.5">Key Practice:</span>
+                  Pass retrieved context to different models (e.g. Gemini vs GPT) and compare faithfulness.
+                </div>
+                <div class="p-2.5 rounded-lg bg-sky-50/70 border border-sky-100">
+                  <span class="font-bold text-sky-800 block mb-0.5">Build / Outcome:</span>
+                  End-to-end Document Q&A pipeline using two or more models.
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Document Ingestion</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Vector Embeddings</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Semantic Search</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Grounded Q&A</span>
+              </div>
+            </div>
+          </details>
+
+          <!-- Module 05 -->
+          <details
+            class="group bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 transition-all duration-300"
+          >
+            <summary class="flex justify-between items-center cursor-pointer list-none">
+              <span class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-4">
+                <span class="text-sky-600 font-extrabold text-lg sm:text-xl">05</span>
+                Automation with n8n & Workflow Integrations
+              </span>
+              <span class="material-symbols-outlined text-slate-400 group-open:text-sky-600 group-open:rotate-180 transition-transform">
+                expand_more
+              </span>
+            </summary>
+            <div class="mt-4 pt-4 border-t border-slate-100 text-slate-600 space-y-3 text-sm">
+              <p class="leading-relaxed">
+                Connect model calls directly to real-world services and apps. Map workflow triggers and sequential steps with visual automation builder n8n to integrate email notifications, Google Spreadsheets, and Slack channels.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-2">
+                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                  <span class="font-bold text-slate-800 block mb-0.5">Key Practice:</span>
+                  Design webhook triggers, parse dynamic JSON outputs, and manage workflow runs.
+                </div>
+                <div class="p-2.5 rounded-lg bg-sky-50/70 border border-sky-100">
+                  <span class="font-bold text-sky-800 block mb-0.5">Build / Outcome:</span>
+                  Automated customer inquiry triage & spreadsheet logging workflow with run logs.
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">n8n Automation</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Webhooks</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Slack & Email</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Workflow Logging</span>
+              </div>
+            </div>
+          </details>
+
+          <!-- Module 06 -->
+          <details
+            class="group bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 transition-all duration-300"
+          >
+            <summary class="flex justify-between items-center cursor-pointer list-none">
+              <span class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-4">
+                <span class="text-sky-600 font-extrabold text-lg sm:text-xl">06</span>
+                Deployment, Security & Cost Tracking
+              </span>
+              <span class="material-symbols-outlined text-slate-400 group-open:text-sky-600 group-open:rotate-180 transition-transform">
+                expand_more
+              </span>
+            </summary>
+            <div class="mt-4 pt-4 border-t border-slate-100 text-slate-600 space-y-3 text-sm">
+              <p class="leading-relaxed">
+                Take your AI applications to production. Build high-speed API endpoints using Python and FastAPI. Learn safe credential and API-key management, monitor token usage, and produce real-time cost visibility reports.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-2">
+                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                  <span class="font-bold text-slate-800 block mb-0.5">Key Practice:</span>
+                  Expose multi-model logic via secure REST endpoints; capture token count & calculate estimated cost.
+                </div>
+                <div class="p-2.5 rounded-lg bg-sky-50/70 border border-sky-100">
+                  <span class="font-bold text-sky-800 block mb-0.5">Build / Outcome:</span>
+                  Deployed production FastAPI endpoint with usage and cost analytics reporting.
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">FastAPI</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">API Security</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Cost Tracking</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Cloud Deployment</span>
+              </div>
+            </div>
+          </details>
+
+          <!-- Module 07 -->
+          <details
+            class="group bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 transition-all duration-300"
+          >
+            <summary class="flex justify-between items-center cursor-pointer list-none">
+              <span class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-4">
+                <span class="text-sky-600 font-extrabold text-lg sm:text-xl">07</span>
+                Capstone Project & Career Preparation
+              </span>
+              <span class="material-symbols-outlined text-slate-400 group-open:text-sky-600 group-open:rotate-180 transition-transform">
+                expand_more
+              </span>
+            </summary>
+            <div class="mt-4 pt-4 border-t border-slate-100 text-slate-600 space-y-3 text-sm">
+              <p class="leading-relaxed">
+                Bring all dashboard features together into one complete, functional system. Prepare a portfolio-ready demonstration, refine your resume with technical talking points, and practise explaining complex architectural decisions in mock interviews.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-2">
+                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                  <span class="font-bold text-slate-800 block mb-0.5">Key Practice:</span>
+                  Demonstrate problem scope, workflow architecture, model choice reasoning, and evaluation metrics.
+                </div>
+               <div class="p-2.5 rounded-lg bg-sky-50/70 border border-sky-100">
+  <span class="font-bold text-sky-800 block mb-0.5">Build / Outcome:</span>
+  Full{' '}
+  <a
+    href="/blog/multi-model-ai-program"
+    class="font-semibold text-sky-700 underline underline-offset-2 hover:text-sky-900"
+  >
+    Multi-Model AI
+  </a>{' '}
+  Dashboard, live demo, and resume portfolio project.
+</div>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Capstone Demo</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Portfolio Review</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Resume Feedback</span>
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-semibold rounded-md border border-sky-100/50">Technical Interviews</span>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- SECTION 5: CAPSTONE PROJECT & PATHWAYS -->
+      <section class="py-16 md:py-24 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-sky-700 font-bold uppercase tracking-widest text-xs">09 | Practical Capstone</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 font-['Geist',sans-serif]">
+              Build a Multi-Model AI Dashboard
+            </h2>
+            <div class="w-20 h-1 bg-sky-600 mx-auto rounded-full mt-4 mb-4"></div>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Across the program, you will develop a dashboard or connected workflow that brings together model comparison, model selection, document retrieval, automation and deployment.
+            </p>
+          </div>
+
+          <!-- 3 Pathways -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-sky-300 hover:shadow-md transition">
+              <div class="w-12 h-12 bg-sky-100/70 text-sky-700 rounded-xl flex items-center justify-center mb-4">
+                <span class="material-symbols-outlined text-2xl">developer_mode</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base mb-2">Developer Pathway</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Add a model provider, implement routing logic or create an API endpoint.
+              </p>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-sky-300 hover:shadow-md transition">
+              <div class="w-12 h-12 bg-sky-100/70 text-sky-700 rounded-xl flex items-center justify-center mb-4">
+                <span class="material-symbols-outlined text-2xl">account_tree</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base mb-2">Business Workflow Pathway</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Create a workflow for drafting, support triage or searching internal documents.
+              </p>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-sky-300 hover:shadow-md transition">
+              <div class="w-12 h-12 bg-sky-100/70 text-sky-700 rounded-xl flex items-center justify-center mb-4">
+                <span class="material-symbols-outlined text-2xl">monitoring</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base mb-2">Analyst Pathway</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Compare model quality, response time and estimated usage cost.
+              </p>
+            </div>
+          </div>
+
+          <!-- What to show in the final demo & Final deliverable -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-gradient-to-br from-slate-900 via-[#0b3866] to-[#005a96] text-white p-8 sm:p-10 rounded-3xl shadow-xl">
+            <div class="lg:col-span-7 space-y-4">
+              <span class="text-xs font-bold text-sky-300 uppercase tracking-wider block">Evaluation & Showcase</span>
+              <h3 class="text-xl sm:text-2xl font-bold">What to Show in the Final Demo</h3>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-sky-100">
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-sky-400 text-base flex-shrink-0">check_circle</span>
+                  <span>The problem your project addresses</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-sky-400 text-base flex-shrink-0">check_circle</span>
+                  <span>How the workflow operates from input to output</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-sky-400 text-base flex-shrink-0">check_circle</span>
+                  <span>Why you selected a model or routing rule</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-sky-400 text-base flex-shrink-0">check_circle</span>
+                  <span>How you tested the result</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-sky-400 text-base flex-shrink-0">check_circle</span>
+                  <span>What you would improve next</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-5 bg-white/10 backdrop-blur-md p-6 sm:p-7 rounded-2xl border border-white/20 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold text-sky-300 uppercase tracking-widest block mb-1">Portfolio Asset</span>
+                <h4 class="text-lg font-bold text-white mb-2">Final Deliverable</h4>
+                <p class="text-xs text-sky-100 leading-relaxed mb-6">
+                  A practical project demo and portfolio item that you can explain clearly, including the decisions you made and how you evaluated the result.
+                </p>
+              </div>
+              <a
+                href="/checkout?course=Multi-Model+AI+Workspace&type=normal"
+                class="w-full py-3 bg-white text-[#005a96] hover:bg-sky-50 font-bold text-xs uppercase tracking-wider rounded-xl transition text-center shadow-md"
+              >
+                Enroll & Build Capstone
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION: 10 | TOOLS AND WORKING COMPONENTS -->
+      <section class="py-16 md:py-24 bg-slate-50 border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-sky-700 font-bold uppercase tracking-widest text-xs">10 | Working Stack</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 font-['Geist',sans-serif]">
+              Tools and Working Components
+            </h2>
+            <div class="w-20 h-1 bg-sky-600 mx-auto rounded-full mt-4 mb-4"></div>
+            <p class="text-slate-600 text-sm sm:text-base">
+              The building blocks you will work with throughout the program.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Tool 1 -->
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition">
+              <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center mb-3">
+                <span class="material-symbols-outlined text-xl">hub</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm">AI Model Providers</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                GPT, Claude, Gemini and open-weight model options named in the program.
+              </p>
+            </div>
+
+            <!-- Tool 2 -->
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition">
+              <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center mb-3">
+                <span class="material-symbols-outlined text-xl">api</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm">Provider APIs</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Send requests to models, receive responses and connect them to your application.
+              </p>
+            </div>
+
+            <!-- Tool 3 -->
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition">
+              <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center mb-3">
+                <span class="material-symbols-outlined text-xl">code</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm">Python</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Use code to test providers, compare responses and connect the pieces.
+              </p>
+            </div>
+
+            <!-- Tool 4 -->
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition">
+              <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center mb-3">
+                <span class="material-symbols-outlined text-xl">schema</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm">n8n Automation</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Build visual workflows that connect steps and services.
+              </p>
+            </div>
+
+            <!-- Tool 5 -->
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition">
+              <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center mb-3">
+                <span class="material-symbols-outlined text-xl">database</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm">Embeddings & Retrieval</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Find relevant document content to use as context for answers.
+              </p>
+            </div>
+
+            <!-- Tool 6 -->
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition">
+              <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center mb-3">
+                <span class="material-symbols-outlined text-xl">terminal</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm">FastAPI</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Expose application features through a high-speed web API.
+              </p>
+            </div>
+
+            <!-- Tool 7 -->
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition sm:col-span-2">
+              <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center mb-3">
+                <span class="material-symbols-outlined text-xl">send</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm">Email, Spreadsheets & Slack</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Examples of real-world services that can be connected into automated AI workflows.
+              </p>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-400 italic text-center mt-6">
+            The exact model or provider options available can change over time. Learning focuses on the integration concepts and practical workflow skills.
+          </p>
+
+        </div>
+      </section>
+
+      <!-- SECTION: 11 | LEARNING SUPPORT AND PLATFORM CREDITS -->
+      <section class="py-16 md:py-24 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-sky-700 font-bold uppercase tracking-widest text-xs">11 | Learning Support</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 font-['Geist',sans-serif]">
+              Learning Support and Platform Credits
+            </h2>
+            <div class="w-20 h-1 bg-sky-600 mx-auto rounded-full mt-4 mb-4"></div>
+            <p class="text-slate-600 text-sm sm:text-base">
+              Practice with guidance as you build.
+            </p>
+          </div>
+
+          <!-- Highlight Banner for Credits -->
+          <div class="mb-10 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-sky-50 via-blue-50 to-indigo-50 border border-sky-100 flex flex-col md:flex-row items-center gap-6">
+            <div class="w-14 h-14 bg-sky-600 text-white rounded-2xl flex items-center justify-center flex-shrink-0 shadow-md">
+              <span class="material-symbols-outlined text-3xl">toll</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-[#005a96] mb-1">AI platform credits included</h3>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                SkyStates provides credits for different AI platforms used in the program, helping candidates practise with supported AI models and tools without purchasing separate platform subscriptions.
+              </p>
+            </div>
+          </div>
+
+          <!-- 5 Support Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-sky-300 transition">
+              <div class="w-10 h-10 rounded-xl bg-white text-sky-700 flex items-center justify-center mb-3 shadow-sm">
+                <span class="material-symbols-outlined text-xl">co_present</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base mb-1.5">Instructor-Led Sessions</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Follow the learning path with guided explanations and practical examples.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-sky-300 transition">
+              <div class="w-10 h-10 rounded-xl bg-white text-sky-700 flex items-center justify-center mb-3 shadow-sm">
+                <span class="material-symbols-outlined text-xl">biotech</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base mb-1.5">Hands-On Labs</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Apply each concept through focused exercises and guided sandbox environments.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-sky-300 transition">
+              <div class="w-10 h-10 rounded-xl bg-white text-sky-700 flex items-center justify-center mb-3 shadow-sm">
+                <span class="material-symbols-outlined text-xl">lightbulb</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base mb-1.5">Project Guidance</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Build toward a working dashboard and capstone demo with instructor mentorship.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-sky-300 transition">
+              <div class="w-10 h-10 rounded-xl bg-white text-sky-700 flex items-center justify-center mb-3 shadow-sm">
+                <span class="material-symbols-outlined text-xl">rate_review</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base mb-1.5">Portfolio Review</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Get help presenting the project and the technical architectural decisions behind it.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-sky-300 transition sm:col-span-2 lg:col-span-2">
+              <div class="w-10 h-10 rounded-xl bg-white text-sky-700 flex items-center justify-center mb-3 shadow-sm">
+                <span class="material-symbols-outlined text-xl">contact_page</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base mb-1.5">Mock Interviews & Resume Support</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Practise explaining your work and presenting relevant multi-model engineering skills to hiring teams.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 6: TECHNICAL TERMS MADE SIMPLE -->
+      <section class="py-16 md:py-24 bg-slate-50 border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-sky-700 font-bold uppercase tracking-widest text-xs">Glossary & Fundamentals</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 font-['Geist',sans-serif]">
+              Technical Terms, Made Simple
+            </h2>
+            <p class="mt-3 text-slate-600 text-sm">
+              A quick guide to the words used throughout the program.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+              <h4 class="font-bold text-sky-800 text-sm">API</h4>
+              <p class="text-xs text-slate-600 mt-1">A way for one software application to request a service from another.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+              <h4 class="font-bold text-sky-800 text-sm">Prompt</h4>
+              <p class="text-xs text-slate-600 mt-1">The instruction or question you give an AI model.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+              <h4 class="font-bold text-sky-800 text-sm">Model Routing</h4>
+              <p class="text-xs text-slate-600 mt-1">Choosing which AI model should handle a particular task based on rules.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+              <h4 class="font-bold text-sky-800 text-sm">Context</h4>
+              <p class="text-xs text-slate-600 mt-1">Information provided to a model to help it respond accurately.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+              <h4 class="font-bold text-sky-800 text-sm">Embeddings</h4>
+              <p class="text-xs text-slate-600 mt-1">A way to represent text numerically so related content can be searched and found.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+              <h4 class="font-bold text-sky-800 text-sm">Retrieval</h4>
+              <p class="text-xs text-slate-600 mt-1">Finding relevant information from a collection of documents (RAG).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+              <h4 class="font-bold text-sky-800 text-sm">Workflow Automation</h4>
+              <p class="text-xs text-slate-600 mt-1">Connecting steps so a task can run in a repeatable automated sequence.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+              <h4 class="font-bold text-sky-800 text-sm">Deployment</h4>
+              <p class="text-xs text-slate-600 mt-1">Making an application available to use in a production cloud environment.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+              <h4 class="font-bold text-sky-800 text-sm">Token Usage</h4>
+              <p class="text-xs text-slate-600 mt-1">A measure used by AI providers to calculate model input and output cost.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 7: PRICING & REGISTRATION -->
+      <section id="pricing" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-sky-700 font-bold uppercase tracking-widest text-xs">Enrollment Options</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 font-['Geist',sans-serif]">
+              Turn AI Concepts Into Something You Can Demonstrate
+            </h2>
+            <p class="mt-3 text-slate-600 text-sm sm:text-base">
+              Join the 6-Month Multi-Model AI Workspace Program with live mentoring and platform credits.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            
+            <!-- Scholar Registration Tier -->
+            <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold text-sky-700 bg-sky-100/60 px-3 py-1 rounded-full uppercase tracking-wider">
+                  Seat Deposit
+                </span>
+                <h3 class="text-2xl font-bold text-slate-900 mt-4">Scholar Registration</h3>
+                <p class="text-xs text-slate-500 mt-1">Reserve your seat and start with onboard orientation.</p>
+                
+                <div class="flex items-baseline gap-2 my-6">
+                  <span class="text-4xl font-black text-slate-900">$499</span>
+                  <span class="text-xs text-slate-500">Seat Deposit</span>
+                </div>
+
+                <ul class="text-xs text-slate-600 space-y-3 font-medium">
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-sky-600 text-base">check_circle</span>
+                    <span>Guaranteed Cohort Seat Reservation</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-sky-600 text-base">check_circle</span>
+                    <span>AI Platform Credits Access</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-sky-600 text-base">check_circle</span>
+                    <span>Live Instructor-Led Training Sessions</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-sky-600 text-base">check_circle</span>
+                    <span>Multi-Model AI Dashboard Capstone</span>
+                  </li>
+                </ul>
+              </div>
+
+              <a
+                href="/checkout?course=Multi-Model+AI+Workspace&type=normal"
+                class="mt-8 block w-full py-3.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl font-bold text-center text-xs uppercase tracking-wider transition-all"
+              >
+                Register Now - $499
+              </a>
+            </div>
+
+            <!-- Full Tuition -->
+            <div class="p-8 rounded-3xl bg-gradient-to-br from-slate-900 to-[#0b3866] text-white shadow-xl flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute top-0 right-0 p-4">
+                <span class="text-[10px] font-bold bg-sky-500 text-white px-2.5 py-1 rounded-full uppercase tracking-wider">
+                  Complete Access
+                </span>
+              </div>
+
+              <div>
+                <span class="text-xs font-bold text-sky-300 uppercase tracking-wider">
+                  Full Program
+                </span>
+                <h3 class="text-2xl font-bold mt-4">Full Tuition Enrollment</h3>
+                <p class="text-xs text-slate-300 mt-1">Complete 6-month hands-on training and career mentorship.</p>
+                
+                <div class="flex items-baseline gap-2 my-6">
+                  <span class="text-4xl font-black text-white">$7,999</span>
+                  <span class="text-xs text-slate-300">Total Program Tuition</span>
+                </div>
+
+                <ul class="text-xs text-slate-200 space-y-3 font-medium">
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-sky-400 text-base">check_circle</span>
+                    <span>All 7 Curriculum Modules (Months 1–6)</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-sky-400 text-base">check_circle</span>
+                    <span>Included AI API Credits for Labs</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-sky-400 text-base">check_circle</span>
+                    <span>Portfolio Review & Resume Feedback</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-sky-400 text-base">check_circle</span>
+                    <span>Mock Technical Interview Sessions</span>
+                  </li>
+                </ul>
+              </div>
+
+              <a
+                href="/checkout?course=Multi-Model+AI+Workspace&type=1on1&mode=full"
+                class="mt-8 block w-full py-3.5 bg-gradient-to-r from-sky-400 to-sky-600 hover:from-sky-300 hover:to-sky-500 text-slate-900 rounded-xl font-bold text-center text-xs uppercase tracking-wider transition-all"
+              >
+                Enroll in Full Program
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <Footer />
+  </body>
+</html>
