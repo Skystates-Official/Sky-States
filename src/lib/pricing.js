@@ -93,6 +93,7 @@ export async function calculateCheckoutTotal({
   
   const isAgentic = courseName && courseName.toLowerCase().includes("agentic");
   const isCyberAi = courseName && courseName.toLowerCase().includes("cyber") && courseName.toLowerCase().includes("ai");
+  const isMultiModel = courseName && (courseName.toLowerCase().includes("multi-modal") || courseName.toLowerCase().includes("multi-model") || courseName.toLowerCase().includes("multimodel"));
   if (isAgentic) {
     if ((checkoutMode === "registration" || checkoutMode === "full") && selectedTier === "normal") {
       basePrice = 499;
@@ -104,6 +105,12 @@ export async function calculateCheckoutTotal({
       basePrice = 99;
     } else if ((checkoutMode === "registration" || checkoutMode === "full") && selectedTier === "1on1") {
       basePrice = 4499;
+    }
+  } else if (isMultiModel) {
+    if ((checkoutMode === "registration" || checkoutMode === "full") && selectedTier === "normal") {
+      basePrice = 499;
+    } else if ((checkoutMode === "registration" || checkoutMode === "full") && selectedTier === "1on1") {
+      basePrice = 7999;
     }
   }
 

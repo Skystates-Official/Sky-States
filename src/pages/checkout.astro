@@ -717,6 +717,7 @@ const pricingConfig = {
                 const courseName = document.getElementById("display-course-name")?.textContent || "";
                 const isAgentic = courseName.toLowerCase().includes("agentic");
                 const isCyberAi = courseName.toLowerCase().includes("cyber") && courseName.toLowerCase().includes("ai");
+                const isMultiModel = courseName.toLowerCase().includes("multi-modal") || courseName.toLowerCase().includes("multi-model") || courseName.toLowerCase().includes("multimodel");
                 if (isAgentic) {
                     if ((modeKey === "registration" || modeKey === "full") && tierKey === "normal") {
                         basePrice = 499;
@@ -729,16 +730,22 @@ const pricingConfig = {
                     } else if ((modeKey === "registration" || modeKey === "full") && tierKey === "1on1") {
                         basePrice = 4499;
                     }
+                } else if (isMultiModel) {
+                    if ((modeKey === "registration" || modeKey === "full") && tierKey === "normal") {
+                        basePrice = 499;
+                    } else if ((modeKey === "registration" || modeKey === "full") && tierKey === "1on1") {
+                        basePrice = 7999;
+                    }
                 }
 
                 if (window.selectedTier === "normal") {
-                    if (label) label.textContent = (isAgentic || isCyberAi) ? "Registration" : "batch classes Program";
+                    if (label) label.textContent = (isAgentic || isCyberAi || isMultiModel) ? "Registration" : "batch classes Program";
                     if (desc)
-                        desc.textContent = (isAgentic || isCyberAi) ? "Enrollment" : "Weekend live labs & placement prep";
+                        desc.textContent = (isAgentic || isCyberAi || isMultiModel) ? "Enrollment" : "Weekend live labs & placement prep";
                 } else {
-                    if (label) label.textContent = (isAgentic || isCyberAi) ? "Regular Price" : "personalised classes";
+                    if (label) label.textContent = (isAgentic || isCyberAi || isMultiModel) ? "Regular Price" : "personalised classes";
                     if (desc)
-                        desc.textContent = (isAgentic || isCyberAi) ? (isAgentic ? "6-Month Program" : "4–6 Month Program") : "Personal Industry mentor & 1-on-1 guidance";
+                        desc.textContent = (isAgentic || isCyberAi || isMultiModel) ? (isAgentic || isMultiModel ? "6-Month Program" : "4–6 Month Program") : "Personal Industry mentor & 1-on-1 guidance";
                 }
 
                 if (priceEl)
@@ -785,9 +792,10 @@ const pricingConfig = {
                 let courseText = displayCourse.textContent || "";
                 const isAgentic = courseText.toLowerCase().includes("agentic");
                 const isCyberAi = courseText.toLowerCase().includes("cyber") && courseText.toLowerCase().includes("ai");
+                const isMultiModel = courseText.toLowerCase().includes("multi-modal") || courseText.toLowerCase().includes("multi-model") || courseText.toLowerCase().includes("multimodel");
 
-                // If user selects Regular Price on Agentic AI or Cyber AI, ensure full mode is enabled
-                if ((isAgentic || isCyberAi) && tier === "1on1" && window.checkoutMode !== "offline") {
+                // If user selects Regular Price on Agentic AI, Cyber AI or Multi-Model, ensure full mode is enabled
+                if ((isAgentic || isCyberAi || isMultiModel) && tier === "1on1" && window.checkoutMode !== "offline") {
                     window.checkoutMode = "full";
                 }
 
@@ -840,6 +848,7 @@ const pricingConfig = {
                         courseText &&
                         !isAgentic &&
                         !isCyberAi &&
+                        !isMultiModel &&
                         !courseText.endsWith(" Personalised Program") &&
                         courseText !== "Intro Session"
                     ) {
@@ -867,6 +876,7 @@ const pricingConfig = {
                 const courseName = document.getElementById("display-course-name")?.textContent || "";
                 const isAgentic = courseName.toLowerCase().includes("agentic");
                 const isCyberAi = courseName.toLowerCase().includes("cyber") && courseName.toLowerCase().includes("ai");
+                const isMultiModel = courseName.toLowerCase().includes("multi-modal") || courseName.toLowerCase().includes("multi-model") || courseName.toLowerCase().includes("multimodel");
                 const modeKey = window.checkoutMode || "registration";
                 const tierKey = window.selectedTier === "1on1" ? "1on1" : "normal";
                 let basePrice = P[modeKey] ? P[modeKey][tierKey] : P.full[tierKey];
@@ -874,6 +884,8 @@ const pricingConfig = {
                     basePrice = window.selectedTier === "1on1" ? 6999 : 499;
                 } else if (isCyberAi) {
                     basePrice = window.selectedTier === "1on1" ? 4499 : 99;
+                } else if (isMultiModel) {
+                    basePrice = window.selectedTier === "1on1" ? 7999 : 499;
                 }
 
                 try {
@@ -935,7 +947,8 @@ const pricingConfig = {
                 let mode = params.get("mode");
                 const isAgenticCourse = courseName && courseName.toLowerCase().includes("agentic");
                 const isCyberAiCourse = courseName && courseName.toLowerCase().includes("cyber") && courseName.toLowerCase().includes("ai");
-                if (!mode && (programParam || ((isAgenticCourse || isCyberAiCourse) && (type === "1on1" || !type)))) {
+                const isMultiModelCourse = courseName && (courseName.toLowerCase().includes("multi-modal") || courseName.toLowerCase().includes("multi-model") || courseName.toLowerCase().includes("multimodel"));
+                if (!mode && (programParam || ((isAgenticCourse || isCyberAiCourse || isMultiModelCourse) && (type === "1on1" || !type)))) {
                     mode = "full";
                 }
                 if (mode === "full" && !courseName) {
@@ -966,12 +979,13 @@ const pricingConfig = {
                     const ePrice = document.getElementById("btn-elite-price");
                     const isAgentic = courseName && courseName.toLowerCase().includes("agentic");
                     const isCyberAi = courseName && courseName.toLowerCase().includes("cyber") && courseName.toLowerCase().includes("ai");
+                    const isMultiModel = courseName && (courseName.toLowerCase().includes("multi-modal") || courseName.toLowerCase().includes("multi-model") || courseName.toLowerCase().includes("multimodel"));
                     if (sPrice)
                         sPrice.textContent =
-                            "$" + (isAgentic ? 499 : isCyberAi ? 99 : P.full.normal).toLocaleString();
+                            "$" + (isAgentic || isMultiModel ? 499 : isCyberAi ? 99 : P.full.normal).toLocaleString();
                     if (ePrice)
                         ePrice.textContent =
-                            "$" + (isAgentic ? 6999 : isCyberAi ? 4499 : P.full["1on1"]).toLocaleString();
+                            "$" + (isAgentic ? 6999 : isCyberAi ? 4499 : isMultiModel ? 7999 : P.full["1on1"]).toLocaleString();
 
                     // Show elite tier selection
                     const btnElite = document.getElementById("btn-tier-elite");
@@ -987,11 +1001,12 @@ const pricingConfig = {
                     
                     const isAgentic = courseName && courseName.toLowerCase().includes("agentic");
                     const isCyberAi = courseName && courseName.toLowerCase().includes("cyber") && courseName.toLowerCase().includes("ai");
+                    const isMultiModel = courseName && (courseName.toLowerCase().includes("multi-modal") || courseName.toLowerCase().includes("multi-model") || courseName.toLowerCase().includes("multimodel"));
                     
                     if (sPrice)
-                        sPrice.textContent = "$" + (isAgentic ? 499 : isCyberAi ? 99 : P.registration.normal);
+                        sPrice.textContent = "$" + (isAgentic || isMultiModel ? 499 : isCyberAi ? 99 : P.registration.normal);
                     if (ePrice)
-                        ePrice.textContent = "$" + (isAgentic ? 6999 : isCyberAi ? 4499 : P.registration["1on1"]);
+                        ePrice.textContent = "$" + (isAgentic ? 6999 : isCyberAi ? 4499 : isMultiModel ? 7999 : P.registration["1on1"]);
 
                     // Show elite tier selection
                     const btnElite = document.getElementById("btn-tier-elite");
@@ -1004,7 +1019,8 @@ const pricingConfig = {
                 
                 const isAgentic = courseName && courseName.toLowerCase().includes("agentic");
                 const isCyberAi = courseName && courseName.toLowerCase().includes("cyber") && courseName.toLowerCase().includes("ai");
-                if (isAgentic || isCyberAi) {
+                const isMultiModel = courseName && (courseName.toLowerCase().includes("multi-modal") || courseName.toLowerCase().includes("multi-model") || courseName.toLowerCase().includes("multimodel"));
+                if (isAgentic || isCyberAi || isMultiModel) {
                     const btnScholar = document.getElementById("btn-tier-scholar");
                     if (btnScholar) {
                         btnScholar.querySelector("span:nth-child(1)").textContent = "REGISTRATION";
@@ -1013,7 +1029,7 @@ const pricingConfig = {
                     const btnElite = document.getElementById("btn-tier-elite");
                     if (btnElite) {
                         btnElite.querySelector("span:nth-child(1)").textContent = "REGULAR PRICE";
-                        btnElite.querySelector("span:nth-child(3)").textContent = isAgentic ? "6-MONTH PROGRAM" : "4–6 MONTH PROGRAM";
+                        btnElite.querySelector("span:nth-child(3)").textContent = (isAgentic || isMultiModel) ? "6-MONTH PROGRAM" : "4–6 MONTH PROGRAM";
                     }
                 }
 
