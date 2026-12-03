@@ -136,7 +136,6 @@ export function buildCheckoutSessionParams({
     mode: 'payment',
     customer_email: email,
     client_reference_id: orderRef,
-    payment_method_types: getCheckoutPaymentMethodTypes(),
     billing_address_collection: 'auto',
     phone_number_collection: { enabled: true },
     line_items: [
