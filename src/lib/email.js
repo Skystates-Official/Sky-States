@@ -205,6 +205,58 @@ export async function sendConsultationFormEmail({ name, email, phone, program, q
   return { sent: true };
 }
 
+export async function sendRefundRequestEmail({
+  name,
+  email,
+  phone,
+  enrolled,
+  transactionId,
+  amount,
+  reason,
+  details,
+}) {
+  const transporter = getTransporter();
+  if (!transporter) {
+    console.warn('SMTP not configured — refund request email skipped.');
+    return { sent: false, skipped: true, reason: 'smtp_not_configured' };
+  }
+
+  const fromAddress =
+    import.meta.env?.SMTP_FROM || process.env.SMTP_FROM || '"Sky States" <no-reply@skystates.us>';
+  const toAddress = 'support@skystates.us';
+  const subject = `New 14-Day Refund Request: ${name} (${transactionId})`;
+
+  const html = `
+    <div style="font-family: Inter, Arial, sans-serif; color: #0f172a; line-height: 1.6; max-width: 560px; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; background-color: #ffffff;">
+      <h2 style="color: #0369a1; margin-bottom: 16px; border-bottom: 2px solid #f0f2f5; padding-bottom: 8px; font-size: 18px;">New 14-Day Refund Request</h2>
+      <p style="margin-bottom: 16px; font-size: 13px; color: #475569;">A student has submitted a refund request. Details below:</p>
+      <table style="width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px;">
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600; width: 150px;">Name</td><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-weight: 600;">${name}</td></tr>
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Email</td><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9;"><a href="mailto:${email}" style="color: #0284c7; text-decoration: none; font-weight: 600;">${email}</a></td></tr>
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Phone</td><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9;">${phone}</td></tr>
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Enrollment Date</td><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9;">${enrolled}</td></tr>
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Transaction ID</td><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-family: monospace;">${transactionId}</td></tr>
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Amount Paid</td><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-weight: 600;">₹${amount}</td></tr>
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Reason</td><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9;">${reason}</td></tr>
+        <tr><td style="padding: 8px 0; color: #64748b; font-weight: 600; vertical-align: top;">Details</td><td style="padding: 8px 0; color: #334155; white-space: pre-wrap;">${details || '<em>No additional details provided</em>'}</td></tr>
+      </table>
+      <div style="font-size: 11px; color: #94a3b8; margin-top: 24px; border-top: 1px solid #f1f5f9; padding-top: 12px; text-align: center;">
+        Sky States Refund Request System · skystates.us
+      </div>
+    </div>
+  `;
+
+  await transporter.sendMail({
+    from: fromAddress,
+    to: toAddress,
+    replyTo: email || toAddress,
+    subject,
+    html,
+  });
+
+  return { sent: true };
+}
+
 export async function sendConsultationAutoReplyEmail({ name, email, program }) {
   const transporter = getTransporter();
   if (!transporter) {

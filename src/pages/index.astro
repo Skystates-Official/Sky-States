@@ -333,9 +333,10 @@ const courseNameMap: Record<string, string> = {
                 about.description
                   .split("\n\n")
                   .map((p) => (
-                    <p class="text-body-lg text-justify text-on-surface-variant leading-relaxed">
-                      {p}
-                    </p>
+                    <p
+                      class="text-body-lg text-justify text-on-surface-variant leading-relaxed"
+                      set:html={p}
+                    />
                   ))
             }
           </div>
