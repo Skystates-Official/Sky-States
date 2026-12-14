@@ -31,7 +31,7 @@ import Footer from "../components/Footer.astro";
   <body class="bg-slate-50 text-slate-900 font-sans antialiased">
     <Header />
 
-    <main class="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-16 text-center">
       <!-- Page Header -->
       <div class="mb-8">
         <span
@@ -50,8 +50,8 @@ import Footer from "../components/Footer.astro";
       </div>
 
       <!-- Refund Policy Card -->
-      <section class="bg-white border border-slate-200 rounded-2xl p-6 mb-8 shadow-sm">
-        <h2 class="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+      <section class="bg-white border border-slate-200 rounded-2xl p-6 mb-8 shadow-sm text-left">
+        <h2 class="text-lg font-bold text-slate-900 mb-3 flex items-center justify-center gap-2">
           <span class="material-symbols-outlined text-sky-600 text-xl">policy</span>
           Refund policy
         </h2>
@@ -65,241 +65,23 @@ import Footer from "../components/Footer.astro";
         </ul>
       </section>
 
-      <!-- Request Form -->
-      <section>
-        <h2 class="text-lg font-bold text-slate-900 mb-4">Request form</h2>
-
-        <form
-          id="refund-form"
-          class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-5"
+      <!-- Talk to Representative -->
+      <section class="bg-white border border-slate-200 rounded-2xl p-8 md:p-10 shadow-sm text-center">
+        <span class="material-symbols-outlined text-sky-600 text-4xl mb-3">support_agent</span>
+        <h2 class="text-2xl font-bold text-slate-900 mb-2">Talk to representative</h2>
+        <p class="text-sm text-slate-600 mb-5">
+          Need help with a refund request? Call our support team directly.
+        </p>
+        <a
+          href="tel:+18888102434"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-base transition-colors"
         >
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
-              <label for="refund-name" class="block text-sm font-semibold text-slate-800 mb-1.5">
-                Full name
-              </label>
-              <input
-                id="refund-name"
-                name="name"
-                type="text"
-                required
-                autocomplete="name"
-                placeholder="John Doe"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-600/20"
-              />
-            </div>
-
-            <div>
-              <label for="refund-email" class="block text-sm font-semibold text-slate-800 mb-1.5">
-                Registered email
-              </label>
-              <input
-                id="refund-email"
-                name="email"
-                type="email"
-                required
-                autocomplete="email"
-                placeholder="you@example.com"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-600/20"
-              />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
-              <label for="refund-phone" class="block text-sm font-semibold text-slate-800 mb-1.5">
-                Phone number
-              </label>
-              <input
-                id="refund-phone"
-                name="phone"
-                type="tel"
-                required
-                autocomplete="tel"
-                placeholder="+1 (555) 000-0000"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-600/20"
-              />
-            </div>
-
-            <div>
-              <label for="refund-enrolled" class="block text-sm font-semibold text-slate-800 mb-1.5">
-                Enrollment date
-              </label>
-              <input
-                id="refund-enrolled"
-                name="enrolled"
-                type="date"
-                required
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-600/20"
-              />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
-              <label for="refund-txn" class="block text-sm font-semibold text-slate-800 mb-1.5">
-                Payment or transaction ID
-              </label>
-              <input
-                id="refund-txn"
-                name="transaction_id"
-                type="text"
-                required
-                placeholder="e.g. pay_xxx or pi_xxx"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-600/20"
-              />
-            </div>
-
-            <div>
-              <label for="refund-amount" class="block text-sm font-semibold text-slate-800 mb-1.5">
-                Amount paid (₹)
-              </label>
-              <input
-                id="refund-amount"
-                name="amount"
-                type="number"
-                min="1"
-                step="any"
-                required
-                placeholder="499"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-600/20"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label for="refund-reason" class="block text-sm font-semibold text-slate-800 mb-1.5">
-              Reason for refund
-            </label>
-            <select
-              id="refund-reason"
-              name="reason"
-              required
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-600/20"
-            >
-              <option value="">Choose a reason</option>
-              <option>Course content did not meet expectations</option>
-              <option>Teaching quality</option>
-              <option>Class timing does not suit me</option>
-              <option>Technical problems</option>
-              <option>Personal or financial reasons</option>
-              <option>Other</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="refund-details" class="block text-sm font-semibold text-slate-800 mb-1.5">
-              Details <span class="text-slate-400 font-normal">(optional)</span>
-            </label>
-            <textarea
-              id="refund-details"
-              name="details"
-              rows="4"
-              placeholder="Share any additional context..."
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-600/20"
-            ></textarea>
-          </div>
-
-          <label class="flex items-start gap-3 text-sm text-slate-700 cursor-pointer">
-            <input
-              id="refund-policy-check"
-              type="checkbox"
-              required
-              class="mt-1 h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-600"
-            />
-            <span>I have read the refund policy and confirm these details are correct.</span>
-          </label>
-
-          <p id="refund-msg" role="alert" class="text-sm font-medium text-red-600 min-h-[1.25rem]"></p>
-
-          <button
-            id="refund-submit-btn"
-            type="submit"
-            class="w-full py-3 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm transition-colors disabled:opacity-50 cursor-pointer"
-          >
-            Send refund request
-          </button>
-        </form>
-
-        <div
-          id="refund-done"
-          hidden
-          role="status"
-          class="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-2xl p-6 text-sm"
-        >
-          <strong class="font-bold">Refund request sent.</strong> We will reply to your registered
-          email within 3 business days.
-        </div>
+          <span class="material-symbols-outlined text-xl">call</span>
+          +1 888-810-2434
+        </a>
       </section>
     </main>
 
     <Footer />
-
-    <script is:inline>
-      const form = document.getElementById("refund-form");
-      const enrolledInput = document.getElementById("refund-enrolled");
-      const msgEl = document.getElementById("refund-msg");
-      const submitBtn = document.getElementById("refund-submit-btn");
-      const doneEl = document.getElementById("refund-done");
-      const policyCheck = document.getElementById("refund-policy-check");
-
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const isoToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
-        .toISOString()
-        .slice(0, 10);
-      if (enrolledInput) enrolledInput.max = isoToday;
-
-      form?.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (msgEl) msgEl.textContent = "";
-
-        const enrolledVal = enrolledInput?.value || "";
-        const days = Math.round(
-          (today.getTime() - new Date(enrolledVal + "T00:00:00").getTime()) / 86400000,
-        );
-        if (days > 14) {
-          if (msgEl) {
-            msgEl.textContent =
-              "The 14-day refund period has ended for this enrollment date. Contact support if you think this is wrong.";
-          }
-          return;
-        }
-
-        const formData = new FormData(form);
-        const payload = {
-          name: formData.get("name"),
-          email: formData.get("email"),
-          phone: formData.get("phone"),
-          enrolled: formData.get("enrolled"),
-          transaction_id: formData.get("transaction_id"),
-          amount: formData.get("amount"),
-          reason: formData.get("reason"),
-          details: formData.get("details"),
-          policyAccepted: Boolean(policyCheck?.checked),
-        };
-
-        if (submitBtn) submitBtn.disabled = true;
-        try {
-          const res = await fetch("/api/refund-request", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
-          });
-          const data = await res.json();
-          if (!res.ok) {
-            throw new Error(data.error || "Your request was not sent.");
-          }
-          form.hidden = true;
-          if (doneEl) doneEl.hidden = false;
-        } catch (err) {
-          if (msgEl) {
-            msgEl.textContent =
-              err.message || "Your request was not sent. Check your connection and try again.";
-          }
-          if (submitBtn) submitBtn.disabled = false;
-        }
-      });
-    </script>
   </body>
 </html>
