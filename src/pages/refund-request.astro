@@ -35,26 +35,30 @@ const isAfter14Days = Astro.url.searchParams.get("type") === "after-14-days";
     <Header />
 
     <main class="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-16 text-center">
-      {!isAfter14Days && (
-        
-        <div class="mb-8">
-          <span
-            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-bold uppercase tracking-wider mb-3"
-          >
-            <span class="material-symbols-outlined text-sm">verified_user</span>
-             Refund Request
-          </span>
-          <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
-            14-day refund request
-          </h1>
-          <p class="text-base text-slate-600 leading-relaxed">
-            Sky States Data Science and AI Program. If you are not satisfied, you can ask for a
-            refund within 14 days of your enrollment date.
-          </p>
-        </div>
-      )}
+      <div class="inline-flex items-center gap-3 bg-white border border-slate-200 rounded-2xl p-2 mb-8 shadow-sm">
+        <label class="flex items-center gap-2 px-4 py-2 rounded-xl cursor-pointer text-sm font-semibold text-slate-800 has-[:checked]:bg-sky-50 has-[:checked]:text-sky-700 has-[:checked]:border has-[:checked]:border-sky-200">
+          <input
+            type="radio"
+            name="refund-window"
+            value="within"
+            checked={!isAfter14Days}
+            class="accent-sky-600"
+          />
+          <span>Less Then 14 Days</span>
+        </label>
+        <label class="flex items-center gap-2 px-4 py-2 rounded-xl cursor-pointer text-sm font-semibold text-slate-800 has-[:checked]:bg-sky-50 has-[:checked]:text-sky-700 has-[:checked]:border has-[:checked]:border-sky-200">
+          <input
+            type="radio"
+            name="refund-window"
+            value="after"
+            checked={isAfter14Days}
+            class="accent-sky-600"
+          />
+          <span>After 14 Days</span>
+        </label>
+      </div>
 
-      {isAfter14Days ? (
+      <div id="after-14-section" hidden={!isAfter14Days}>
         <section class="bg-white border border-slate-200 rounded-2xl p-8 md:p-10 shadow-sm text-center">
           <span class="material-symbols-outlined text-sky-600 text-4xl mb-3">support_agent</span>
           <h2 class="text-2xl font-bold text-slate-900 mb-2">Talk to representative</h2>
@@ -69,8 +73,24 @@ const isAfter14Days = Astro.url.searchParams.get("type") === "after-14-days";
             +1 888-810-2434
           </a>
         </section>
-      ) : (
-        <>
+      </div>
+
+      <div id="within-14-section" hidden={isAfter14Days}>
+        <div class="mb-8">
+          <span
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-bold uppercase tracking-wider mb-3"
+          >
+            <span class="material-symbols-outlined text-sm">verified_user</span>
+            Refund Request
+          </span>
+          <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
+            14-day refund request
+          </h1>
+          <p class="text-base text-slate-600 leading-relaxed">
+            Sky States Data Science and AI Program. If you are not satisfied, you can ask for a
+            refund within 14 days of your enrollment date.
+          </p>
+        </div>
           <section class="bg-white border border-slate-200 rounded-2xl p-6 mb-8 shadow-sm text-left">
             <h2 class="text-lg font-bold text-slate-900 mb-3 flex items-center justify-center gap-2">
               <span class="material-symbols-outlined text-sky-600 text-xl">policy</span>
@@ -248,13 +268,21 @@ const isAfter14Days = Astro.url.searchParams.get("type") === "after-14-days";
               email within 3 business days.
             </div>
           </section>
-        </>
-      )}
+      </div>
     </main>
 
     <Footer />
 
     <script is:inline>
+      const withinSection = document.getElementById("within-14-section");
+      const afterSection = document.getElementById("after-14-section");
+      document.querySelectorAll('input[name="refund-window"]').forEach((radio) => {
+        radio.addEventListener("change", (e) => {
+          const isAfter = e.target.value === "after";
+          if (withinSection) withinSection.hidden = isAfter;
+          if (afterSection) afterSection.hidden = !isAfter;
+        });
+      });
       const form = document.getElementById("refund-form");
       const enrolledInput = document.getElementById("refund-enrolled");
       const msgEl = document.getElementById("refund-msg");
