@@ -34,8 +34,8 @@ const isAfter14Days = Astro.url.searchParams.get("type") === "after-14-days";
   <body class="bg-slate-50 text-slate-900 font-sans antialiased">
     <Header />
 
-    <main class="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-16 text-center">
-      <div class="inline-flex items-center gap-3 bg-white border border-slate-200 rounded-2xl p-2 mb-8 shadow-sm">
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10 md:py-12 text-center">
+      <div class="inline-flex items-center gap-3 bg-white border border-slate-200 rounded-2xl p-2 mb-6 shadow-sm">
         <label class="flex items-center gap-2 px-4 py-2 rounded-xl cursor-pointer text-sm font-semibold text-slate-800 has-[:checked]:bg-sky-50 has-[:checked]:text-sky-700 has-[:checked]:border has-[:checked]:border-sky-200">
           <input
             type="radio"
@@ -76,13 +76,7 @@ const isAfter14Days = Astro.url.searchParams.get("type") === "after-14-days";
       </div>
 
       <div id="within-14-section" hidden={isAfter14Days}>
-        <div class="mb-8">
-          <span
-            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-bold uppercase tracking-wider mb-3"
-          >
-            <span class="material-symbols-outlined text-sm">verified_user</span>
-            Refund Request
-          </span>
+        <div class="mb-6">
           <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
             14-day refund request
           </h1>
