@@ -66,6 +66,13 @@ export async function POST({ request }) {
     const tierLabel = (pricing.selectedTier || body.tier) === '1on1' ? 'Personalised Classes' : 'Batch Classes';
     const modeLabel = (pricing.checkoutMode || body.mode) === 'full' ? 'Full Program' : 'Intro Session';
 
+    const cancelParams = new URLSearchParams({
+      course: courseName,
+      type: pricing.selectedTier || body.tier || 'normal',
+      mode: pricing.checkoutMode || body.mode || 'registration',
+      canceled: '1',
+    });
+
     const session = await stripe.checkout.sessions.create(
       buildCheckoutSessionParams({
         email,
@@ -82,7 +89,7 @@ export async function POST({ request }) {
         checkoutMode: pricing.checkoutMode || body.mode || 'registration',
         tier: pricing.selectedTier || body.tier || 'normal',
         successUrl: `${baseSiteUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
-        cancelUrl: `${baseSiteUrl}/checkout?canceled=1`,
+        cancelUrl: `${baseSiteUrl}/checkout?${cancelParams.toString()}`,
       }),
     );
 
