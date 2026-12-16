@@ -257,6 +257,103 @@ export async function sendRefundRequestEmail({
   return { sent: true };
 }
 
+export async function sendCheckoutInitiatedEmail({
+  name,
+  email,
+  courseName,
+  amount,
+  gateway,
+  orderRef,
+  tier,
+  mode,
+}) {
+  const transporter = getTransporter();
+  if (!transporter) {
+    console.warn('SMTP not configured — checkout initiated email skipped.');
+    return { sent: false, skipped: true, reason: 'smtp_not_configured' };
+  }
+
+  const adminEmail = import.meta.env?.SMTP_USER || process.env.SMTP_USER || 'support@skystates.us';
+  const subject = `[Checkout Initiated] ${courseName} - $${Number(amount).toLocaleString()} (${name || email})`;
+
+  const html = `
+    <div style="font-family: Inter, Arial, sans-serif; color: #0f172a; line-height: 1.6; max-width: 560px; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; background-color: #ffffff;">
+      <div style="display: inline-block; background-color: #fef3c7; color: #92400e; padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 12px;">
+        Checkout Initiated · Pending Payment
+      </div>
+      <h2 style="color: #0369a1; margin: 0 0 12px; border-bottom: 2px solid #f0f2f5; padding-bottom: 8px; font-size: 18px;">New Checkout Initiated</h2>
+      <p style="margin-bottom: 16px; font-size: 13px; color: #475569;">A student has filled out the checkout form and proceeded to payment.</p>
+      <table style="width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px;">
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600; width: 140px;">Course Name</td><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-weight: 600;">${courseName}</td></tr>
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Student Name</td><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9;">${name || 'N/A'}</td></tr>
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Email</td><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9;"><a href="mailto:${email}" style="color: #0284c7; text-decoration: none; font-weight: 600;">${email}</a></td></tr>
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Amount</td><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-weight: 700;">$${Number(amount).toLocaleString()}</td></tr>
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Gateway</td><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9;">${gateway}</td></tr>
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Tier / Mode</td><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9;">${tier || 'normal'} / ${mode || 'registration'}</td></tr>
+        <tr><td style="padding: 8px 0; color: #64748b; font-weight: 600;">Order Ref</td><td style="padding: 8px 0; font-family: monospace;">${orderRef}</td></tr>
+      </table>
+    </div>
+  `;
+
+  await transporter.sendMail({
+    from: getFromAddress(),
+    to: adminEmail,
+    replyTo: email || adminEmail,
+    subject,
+    html,
+  });
+
+  return { sent: true };
+}
+
+export async function sendPaymentSuccessAdminEmail({
+  name,
+  email,
+  courseName,
+  amount,
+  gateway,
+  orderRef,
+  paymentId,
+}) {
+  const transporter = getTransporter();
+  if (!transporter) {
+    console.warn('SMTP not configured — payment success admin email skipped.');
+    return { sent: false, skipped: true, reason: 'smtp_not_configured' };
+  }
+
+  const adminEmail = import.meta.env?.SMTP_USER || process.env.SMTP_USER || 'support@skystates.us';
+  const subject = `[Payment Successful] ${courseName} - $${Number(amount).toLocaleString()} (${name || email})`;
+
+  const html = `
+    <div style="font-family: Inter, Arial, sans-serif; color: #0f172a; line-height: 1.6; max-width: 560px; border: 1px solid #bbf7d0; border-radius: 12px; padding: 24px; background-color: #ffffff;">
+      <div style="display: inline-block; background-color: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 12px;">
+        Payment Successful · Confirmed
+      </div>
+      <h2 style="color: #15803d; margin: 0 0 12px; border-bottom: 2px solid #f0fdf4; padding-bottom: 8px; font-size: 18px;">Payment Received</h2>
+      <p style="margin-bottom: 16px; font-size: 13px; color: #475569;">A student payment has been completed and verified.</p>
+      <table style="width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px;">
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600; width: 140px;">Course Name</td><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-weight: 600;">${courseName || 'Sky States Program'}</td></tr>
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Student Name</td><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9;">${name || 'N/A'}</td></tr>
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Email</td><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9;"><a href="mailto:${email || ''}" style="color: #0284c7; text-decoration: none; font-weight: 600;">${email || 'N/A'}</a></td></tr>
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Amount Paid</td><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-weight: 700; color: #15803d;">$${Number(amount || 0).toLocaleString()}</td></tr>
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Gateway</td><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9;">${gateway}</td></tr>
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Payment ID</td><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-family: monospace;">${paymentId || 'N/A'}</td></tr>
+        <tr><td style="padding: 8px 0; color: #64748b; font-weight: 600;">Order Ref</td><td style="padding: 8px 0; font-family: monospace;">${orderRef || 'N/A'}</td></tr>
+      </table>
+    </div>
+  `;
+
+  await transporter.sendMail({
+    from: getFromAddress(),
+    to: adminEmail,
+    replyTo: email || adminEmail,
+    subject,
+    html,
+  });
+
+  return { sent: true };
+}
+
 export async function sendConsultationAutoReplyEmail({ name, email, program }) {
   const transporter = getTransporter();
   if (!transporter) {
