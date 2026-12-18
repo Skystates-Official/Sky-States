@@ -3,6 +3,7 @@ import { formatPaymentMethod } from './stripe-checkout.js';
 import { generateOrderRef, createOrder, recordOrderPayment, getOrderByRef } from './orders.js';
 import { sendPaymentConfirmationEmail, sendFreeEnrollmentEmail } from './email.js';
 import { query } from '../db/sqlite.js';
+import { stripeAdminContext } from './payment-context.js';
 export { finalizeWhopPayment } from './whop.js';
 
 export async function finalizeCheckoutSession(session) {
@@ -34,6 +35,7 @@ export async function finalizeCheckoutSession(session) {
           paymentMethod: existingPayment.payment_method || 'Stripe',
           gateway: 'Stripe',
           paidAt: session.created ? new Date(session.created * 1000) : new Date(),
+          adminContext: stripeAdminContext(order, session),
         });
       } catch (err) {
         console.error('Payment confirmation email retry failed:', err);
@@ -89,6 +91,7 @@ export async function finalizeCheckoutSession(session) {
       paymentMethod: formatPaymentMethod(session.payment_intent?.payment_method?.type || session.payment_method_types?.[0]),
       gateway: 'Stripe',
       paidAt: session.created ? new Date(session.created * 1000) : new Date(),
+      adminContext: stripeAdminContext(updatedOrder, session),
     });
   } catch (err) {
     console.error('Payment confirmation email failed:', err);

@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import { query } from '../db/sqlite.js';
 import { createOrder, getOrderByRef, recordOrderPayment, generateOrderRef } from './orders.js';
 import { sendPaymentConfirmationEmail } from './email.js';
+import { adminPaymentContext } from './payment-context.js';
 
 export function getWhopConfig() {
   const env = typeof process !== 'undefined' ? process.env : {};
@@ -357,6 +358,11 @@ export async function finalizeWhopPayment({
       paymentId: paymentId || paymentSessionId,
       paymentMethod,
       gateway: 'Whop',
+      adminContext: adminPaymentContext(updatedOrder || order, {
+        gatewayReference: paymentSessionId,
+        paymentStatus: 'paid',
+        billingEmail: customerEmail,
+      }),
     });
   } catch (emailErr) {
     console.warn('Payment confirmation email failed to send:', emailErr.message);

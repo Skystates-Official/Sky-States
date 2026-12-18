@@ -7,6 +7,7 @@ import { getOrderByRef } from "../../lib/orders.js";
 import { query } from "../../db/sqlite.js";
 import { sendPaymentConfirmationEmail } from "../../lib/email.js";
 import { paymentGateway } from "../../lib/invoice.js";
+import { adminPaymentContext } from "../../lib/payment-context.js";
 
 export const prerender = false;
 const sessionId = Astro.url.searchParams.get("session_id");
@@ -75,6 +76,11 @@ try {
             paymentMethod: payment.method,
             gateway: paymentGateway(payment.method),
             paidAt: new Date(record.created_at || order.updated_at),
+            adminContext: adminPaymentContext(order, {
+              gatewayReference: transactionId,
+              paymentStatus: order.status,
+              billingEmail: order.customer_email,
+            }),
           });
           emailSent = result.sent || await query.get('SELECT id FROM email_log WHERE reference_id = ? AND email_type = ?', [`payment:${order.order_ref}:${Number(record.amount)}`, 'payment_confirmation']);
         } catch (mailError) {

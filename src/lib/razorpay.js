@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import { query } from '../db/sqlite.js';
 import { getOrderByRef, recordOrderPayment } from './orders.js';
 import { sendPaymentConfirmationEmail } from './email.js';
+import { adminPaymentContext } from './payment-context.js';
 
 export function getRazorpayConfig() {
   const keyId = (import.meta.env.RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID || '').trim();
@@ -103,6 +104,15 @@ export async function finalizeRazorpayPayment({ orderId, paymentId, orderRef }) 
       paymentMethod: `Razorpay${gatewayPayment.method ? ` (${gatewayPayment.method})` : ''}`,
       gateway: 'Razorpay',
       paidAt: gatewayPayment.created_at ? new Date(gatewayPayment.created_at * 1000) : new Date(),
+      adminContext: adminPaymentContext(order, {
+        gatewayReference: orderId,
+        paymentStatus: gatewayPayment.status,
+        billingEmail: gatewayPayment.email || '',
+        billingPhone: gatewayPayment.contact || '',
+        cardSummary: gatewayPayment.card?.last4
+          ? `${gatewayPayment.card.network || 'Card'} ending ${gatewayPayment.card.last4}`
+          : '',
+      }),
     });
   } catch (error) {
     console.error('Razorpay invoice email failed:', error);

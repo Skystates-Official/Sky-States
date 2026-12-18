@@ -9,6 +9,33 @@ export async function getOrderByRef(orderRef) {
   return query.get('SELECT * FROM orders WHERE order_ref = ?', [orderRef]);
 }
 
+let checkoutColumnsReady;
+async function ensureCheckoutColumns() {
+  if (!checkoutColumnsReady) {
+    checkoutColumnsReady = (async () => {
+      const columns = [
+        ['checkout_ip', 'VARCHAR(45)'],
+        ['checkout_forwarded_ip', 'VARCHAR(45)'],
+        ['checkout_user_agent', 'VARCHAR(512)'],
+      ];
+      for (const [column, type] of columns) {
+        const existing = await query.get('SHOW COLUMNS FROM orders LIKE ?', [column]);
+        if (!existing) {
+          try {
+            await query.run(`ALTER TABLE orders ADD COLUMN ${column} ${type} NULL`);
+          } catch (error) {
+            if (error.code !== 'ER_DUP_FIELDNAME') throw error;
+          }
+        }
+      }
+    })().catch((error) => {
+      checkoutColumnsReady = null;
+      throw error;
+    });
+  }
+  await checkoutColumnsReady;
+}
+
 export async function createOrder({
   orderRef,
   email,
@@ -18,11 +45,15 @@ export async function createOrder({
   checkoutMode,
   tier,
   couponCode = '',
+  checkoutIp = '',
+  checkoutForwardedIp = '',
+  checkoutUserAgent = '',
 }) {
+  await ensureCheckoutColumns();
   await query.run(
-    `INSERT INTO orders (order_ref, customer_email, customer_name, course_name, total_due, amount_paid, status, checkout_mode, tier, coupon_code)
-     VALUES (?, ?, ?, ?, ?, 0, 'open', ?, ?, ?)`,
-    [orderRef, email, name, courseName, totalDue, checkoutMode, tier, couponCode]
+    `INSERT INTO orders (order_ref, customer_email, customer_name, course_name, total_due, amount_paid, status, checkout_mode, tier, coupon_code, checkout_ip, checkout_forwarded_ip, checkout_user_agent)
+     VALUES (?, ?, ?, ?, ?, 0, 'open', ?, ?, ?, ?, ?, ?)`,
+    [orderRef, email, name, courseName, totalDue, checkoutMode, tier, couponCode, checkoutIp || null, checkoutForwardedIp || null, checkoutUserAgent || null]
   );
   return getOrderByRef(orderRef);
 }

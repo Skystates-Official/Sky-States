@@ -85,6 +85,7 @@ export async function sendPaymentConfirmationEmail({
   paymentMethod = 'Online payment',
   gateway = '',
   paidAt = new Date(),
+  adminContext = {},
 }) {
   const referenceId = `payment:${orderRef}:${amountPaid}`;
   const customerAlreadySent = await wasEmailSent(referenceId, 'payment_confirmation');
@@ -106,7 +107,34 @@ export async function sendPaymentConfirmationEmail({
   const gatewayName = paymentGateway(gateway || paymentMethod);
   const gatewayImage = `${gatewayName.toLowerCase()}.jpg`;
   const amountLabel = `$${Number(amountPaid).toFixed(2)} USD`;
+  const checkoutDate = adminContext.orderCreatedAt ? new Date(adminContext.orderCreatedAt) : null;
   const row = (label, value) => `<tr><td style="padding:10px 0;border-bottom:1px solid #e8eef4;color:#64748b;">${label}</td><td style="padding:10px 0;border-bottom:1px solid #e8eef4;text-align:right;font-weight:600;color:#0f172a;">${safe(value)}</td></tr>`;
+  const adminFields = [
+    ['Order reference', orderRef],
+    ['Customer name', customerName || 'Not available'],
+    ['Customer email', to],
+    ['Program', courseName],
+    ['Enrollment', [adminContext.checkoutMode, adminContext.tier].filter(Boolean).join(' / ') || 'Not available'],
+    ['Coupon', adminContext.couponCode || 'None'],
+    ['Program total', `$${Number(totalDue).toFixed(2)} USD`],
+    ['Amount paid', amountLabel],
+    ['Currency', 'USD'],
+    ['Paid on (UTC)', dateLabel],
+    ['Checkout started (UTC)', checkoutDate && !Number.isNaN(checkoutDate.getTime()) ? checkoutDate.toISOString() : 'Not captured'],
+    ['Payment status', adminContext.paymentStatus || 'Paid'],
+    ['Gateway', gatewayName],
+    ['Payment method', paymentMethod],
+    ['Payment ID', paymentId || 'Not available'],
+    ['Gateway order/session', adminContext.gatewayReference || 'Not available'],
+    ['Billing name', adminContext.billingName || 'Not provided'],
+    ['Billing email', adminContext.billingEmail || 'Not provided'],
+    ['Billing phone', adminContext.billingPhone || 'Not provided'],
+    ['Billing address', adminContext.billingAddress || 'Not provided'],
+    ['Card summary', adminContext.cardSummary || 'Not available'],
+    ['Checkout IP (server)', adminContext.checkoutIp || 'Not captured'],
+    ['IP (proxy reported)', adminContext.checkoutForwardedIp || 'Not provided; unverified'],
+    ['Browser user agent', adminContext.checkoutUserAgent || 'Not captured'],
+  ];
   const html = `
     <div style="background:#f4f8fb;padding:28px 12px;font-family:Arial,sans-serif;color:#0f172a;">
       <div style="max-width:600px;margin:auto;background:#fff;border:1px solid #dce7ee;border-radius:14px;overflow:hidden;">
@@ -138,6 +166,9 @@ export async function sendPaymentConfirmationEmail({
       </div>
     </div>`;
   const pdf = generateInvoicePdf({ invoiceNumber, orderRef, customerName, customerEmail: to, courseName, tier: '', checkoutMode: '', couponCode: '', amountPaid, totalDue, balanceDue: Math.max(0, Number(totalDue) - Number(amountPaid)), paymentMethod, gateway: gatewayName, paymentId, paidAt: paidDate });
+  const adminPdf = adminTo && !adminAlreadySent
+    ? generateInvoicePdf({ invoiceNumber, orderRef, customerName, customerEmail: to, courseName, tier: '', checkoutMode: '', couponCode: '', amountPaid, totalDue, balanceDue: Math.max(0, Number(totalDue) - Number(amountPaid)), paymentMethod, gateway: gatewayName, paymentId, paidAt: paidDate }, { adminFields })
+    : null;
   const attachments = [
     { filename: `${invoiceNumber}.pdf`, content: pdf, contentType: 'application/pdf' },
     { filename: 'sky-states.jpg', content: fs.readFileSync(invoiceAssetPath('sky-states.jpg')), contentType: 'image/jpeg', cid: 'sky-states-logo' },
@@ -165,9 +196,13 @@ export async function sendPaymentConfirmationEmail({
         from: getFromAddress(),
         to: adminTo,
         subject: `Payment Successful | Sky States Invoice ${invoiceNumber}`,
-        html: `<div style="font-family:Arial,sans-serif;color:#0f172a;line-height:1.6;max-width:560px;"><img src="cid:sky-states-logo" alt="Sky States" width="195" style="display:block;width:195px;height:auto;"><h2>Payment successful</h2><p>Invoice <strong>${safe(invoiceNumber)}</strong> is attached for your records.</p><p>Customer: ${safe(customerName)} &lt;${safe(to)}&gt;<br>Program: ${safe(courseName)}<br>Amount paid: ${safe(amountLabel)}<br>Gateway: ${safe(gatewayName)}<br>Transaction: ${safe(paymentId)}</p><img src="cid:payment-gateway-logo" alt="${safe(gatewayName)}" width="115" style="display:block;width:115px;height:auto;margin-top:12px;"></div>`,
-        text: `Payment successful\nInvoice: ${invoiceNumber}\nCustomer: ${customerName} <${to}>\nProgram: ${courseName}\nAmount paid: ${amountLabel}\nGateway: ${gatewayName}\nTransaction: ${paymentId}`,
-        attachments,
+        html: `<div style="font-family:Arial,sans-serif;color:#0f172a;line-height:1.6;max-width:620px;"><img src="cid:sky-states-logo" alt="Sky States" width="195" style="display:block;width:195px;height:auto;"><h2>Payment successful</h2><p>Admin invoice <strong>${safe(invoiceNumber)}</strong> is attached with checkout and payment details.</p><table style="width:100%;border-collapse:collapse;font-size:13px;">${adminFields.map(([label, value]) => row(label, value)).join('')}</table><p style="font-size:11px;color:#64748b;">Checkout IP is recorded from the visit to Sky States. A proxy reported IP is unverified and may differ from the provider-hosted payment IP.</p><img src="cid:payment-gateway-logo" alt="${safe(gatewayName)}" width="115" style="display:block;width:115px;height:auto;margin-top:12px;"></div>`,
+        text: `Payment successful\nInvoice: ${invoiceNumber}\n${adminFields.map(([label, value]) => `${label}: ${value}`).join('\n')}\nCheckout IP is from the visit to Sky States; proxy reported IP is unverified.`,
+        attachments: [
+          { filename: `${invoiceNumber}-admin.pdf`, content: adminPdf, contentType: 'application/pdf' },
+          attachments[1],
+          attachments[2],
+        ],
       });
       await markEmailSent(referenceId, 'payment_admin_invoice', adminTo);
     } catch (error) {

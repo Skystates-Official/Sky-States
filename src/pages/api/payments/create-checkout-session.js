@@ -4,12 +4,13 @@
 import { calculateCheckoutTotal } from '../../../lib/pricing.js';
 import { generateOrderRef, createOrder } from '../../../lib/orders.js';
 import { createWhopCheckout } from '../../../lib/whop.js';
+import { checkoutRequestContext } from '../../../lib/payment-context.js';
 
 export const prerender = false;
 
 const SITE_URL = (import.meta.env.SITE_URL || process.env.SITE_URL || 'https://skystates.us').replace(/\/+$/, '');
 
-export async function POST({ request }) {
+export async function POST({ request, clientAddress }) {
   try {
     const body = await request.json();
     const email = (body.email || '').trim().toLowerCase();
@@ -56,6 +57,7 @@ export async function POST({ request }) {
       checkoutMode: pricing.checkoutMode || body.mode || 'registration',
       tier: pricing.selectedTier || body.tier || 'normal',
       couponCode: pricing.couponCode || body.couponCode || '',
+      ...checkoutRequestContext({ request, clientAddress }),
     });
 
     /* =========================================================================

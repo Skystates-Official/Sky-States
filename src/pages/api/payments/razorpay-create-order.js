@@ -1,10 +1,11 @@
 import { calculateCheckoutTotal } from '../../../lib/pricing.js';
 import { generateOrderRef, createOrder } from '../../../lib/orders.js';
 import { createRazorpayOrder } from '../../../lib/razorpay.js';
+import { checkoutRequestContext } from '../../../lib/payment-context.js';
 
 export const prerender = false;
 
-export async function POST({ request }) {
+export async function POST({ request, clientAddress }) {
   try {
     const body = await request.json();
     const email = (body.email || '').trim().toLowerCase();
@@ -48,6 +49,7 @@ export async function POST({ request }) {
       checkoutMode: pricing.checkoutMode || body.mode || 'registration',
       tier: pricing.selectedTier || body.tier || 'normal',
       couponCode: pricing.couponCode || body.couponCode || '',
+      ...checkoutRequestContext({ request, clientAddress }),
     });
 
     const { keyId, order } = await createRazorpayOrder({

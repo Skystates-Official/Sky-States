@@ -58,7 +58,7 @@ export function invoiceDetails({ order, payment, session }) {
   };
 }
 
-export function generateInvoicePdf(invoice) {
+export function generateInvoicePdf(invoice, { adminFields = [] } = {}) {
   const date = invoice.paidAt.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
   const lines = [];
   const gateway = paymentGateway(invoice.gateway || invoice.paymentMethod);
@@ -104,9 +104,32 @@ export function generateInvoicePdf(invoice) {
   text(42, 71, 'Thank you for learning with Sky States.', 11);
   text(42, 53, 'Questions about this payment? Email support@skystates.us.', 9, '0.38 0.45 0.53');
   const stream = lines.join('\n') + '\n';
+  const adminLines = [];
+  if (adminFields.length) {
+    const adminText = (x, y, value, size = 9, color = '0.08 0.15 0.25') => {
+      adminLines.push(`${color} rg BT /F1 ${size} Tf 1 0 0 1 ${x} ${y} Tm (${pdfText(value)}) Tj ET`);
+    };
+    adminLines.push('q 215 0 0 57 42 733 cm /SkyLogo Do Q');
+    adminLines.push('0.02 0.43 0.67 rg 42 724 528 3 re f');
+    adminText(42, 696, 'ADMIN PAYMENT DETAILS', 16, '0.02 0.43 0.67');
+    adminText(42, 678, `Invoice ${invoice.invoiceNumber}  |  Internal copy only`, 9, '0.38 0.45 0.53');
+    let y = 650;
+    for (const [label, value] of adminFields) {
+      const raw = String(value ?? '').replace(/[\r\n\t]+/g, ' ') || 'Not available';
+      const wrapped = raw.match(/.{1,76}/g) || ['Not available'];
+      adminText(42, y, label, 9, '0.38 0.45 0.53');
+      for (const part of wrapped) {
+        adminText(208, y, part, 9);
+        y -= 12;
+      }
+      y -= 6;
+    }
+    adminText(42, 58, 'Checkout IP reflects the visit to Sky States, not a provider-hosted payment page.', 8, '0.38 0.45 0.53');
+  }
+  const adminStream = adminLines.join('\n') + '\n';
   const objects = [
     '<< /Type /Catalog /Pages 2 0 R >>',
-    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    `<< /Type /Pages /Kids [3 0 R${adminFields.length ? ' 8 0 R' : ''}] /Count ${adminFields.length ? 2 : 1} >>`,
     '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> /XObject << /SkyLogo 6 0 R /GatewayLogo 7 0 R >> >> /Contents 5 0 R >>',
     '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
     `<< /Length ${Buffer.byteLength(stream, 'latin1')} >>\nstream\n${stream}endstream`,
@@ -114,6 +137,10 @@ export function generateInvoicePdf(invoice) {
   for (const key of ['sky', gatewayImageKey]) {
     const image = invoiceImage(key);
     objects.push(`<< /Type /XObject /Subtype /Image /Width ${image.width} /Height ${image.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${image.data.length} >>\nstream\n${image.data.toString('latin1')}\nendstream`);
+  }
+  if (adminFields.length) {
+    objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> /XObject << /SkyLogo 6 0 R >> >> /Contents 9 0 R >>');
+    objects.push(`<< /Length ${Buffer.byteLength(adminStream, 'latin1')} >>\nstream\n${adminStream}endstream`);
   }
   let pdf = '%PDF-1.4\n';
   const offsets = [0];
