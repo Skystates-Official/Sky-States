@@ -1,7 +1,6 @@
 import { calculateCheckoutTotal } from '../../../lib/pricing.js';
 import { generateOrderRef, createOrder } from '../../../lib/orders.js';
 import { createRazorpayOrder } from '../../../lib/razorpay.js';
-import { sendCheckoutInitiatedEmail } from '../../../lib/email.js';
 
 export const prerender = false;
 
@@ -62,17 +61,6 @@ export async function POST({ request }) {
         courseName,
       },
     });
-
-    sendCheckoutInitiatedEmail({
-      name,
-      email,
-      courseName,
-      amount: totalDue,
-      gateway: 'Razorpay',
-      orderRef,
-      tier: pricing.selectedTier || body.tier,
-      mode: pricing.checkoutMode || body.mode,
-    }).catch((err) => console.warn('Checkout initiated email failed:', err.message));
 
     return json({
       keyId,

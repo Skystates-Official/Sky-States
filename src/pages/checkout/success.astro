@@ -2,98 +2,94 @@
 import "../../styles/global.css";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
-import { finalizeWhopPayment, retrievePaidSession } from "../../lib/checkout.js";
+import { retrievePaidSession } from "../../lib/checkout.js";
 import { getOrderByRef } from "../../lib/orders.js";
+import { query } from "../../db/sqlite.js";
+import { sendPaymentConfirmationEmail } from "../../lib/email.js";
+import { paymentGateway } from "../../lib/invoice.js";
 
 export const prerender = false;
-
-// Seamless local dev transition: if Whop returns to 127.0.0.1, redirect immediately to localhost:4321
-if (Astro.url.hostname === "127.0.0.1") {
-  return Astro.redirect(`http://localhost:${Astro.url.port || "4321"}${Astro.url.pathname}${Astro.url.search}`);
-}
-
 const sessionId = Astro.url.searchParams.get("session_id");
 const orderRefParam = Astro.url.searchParams.get("order_ref");
-const paymentId = Astro.url.searchParams.get("payment") || Astro.url.searchParams.get("payment_id");
-const isFreeCheckout = Astro.url.searchParams.get("free") === "1";
-
-let payment: {
-  status: string;
-  amount_total: number;
-  id: string;
-  metadata: Record<string, any>;
-  customer_email: string;
-} | null = null;
-let orderRef = "";
+let payment = null;
+let order = null;
 let emailSent = false;
-let isProcessing = false;
 let error = "";
+let invoiceUrl = "";
+let transactionId = "";
+let paidAt = "";
 
-if (isFreeCheckout) {
-  payment = {
-    status: "paid",
-    amount_total: 0,
-    id: "FREE-CHECKOUT",
-    metadata: { courseName: "Sky States Program" },
-    customer_email: "",
-  };
-} else if (orderRefParam) {
-  try {
-    const order = await getOrderByRef(orderRefParam);
-    if (order) {
-      orderRef = order.order_ref;
-      if (order.status !== "paid") {
-        const result = await finalizeWhopPayment({
-          orderRef: order.order_ref,
-          paymentId: paymentId || `whop_${order.order_ref}`,
-          amount: order.total_due,
+try {
+  if (sessionId) {
+    const result = await retrievePaidSession(sessionId);
+    if (!result.ok || !result.session) {
+      error = result.error || "Unable to verify your payment. Please contact support@skystates.us.";
+    } else {
+      const session = result.session;
+      const orderRef = session.metadata?.orderRef || session.client_reference_id || result.orderRef;
+      order = await getOrderByRef(orderRef);
+      const paymentRecord = await query.get('SELECT * FROM order_payments WHERE stripe_session_id = ?', [session.id]);
+      if (!order || !paymentRecord) {
+        error = 'Your payment is confirmed, but the invoice is still being prepared. Please refresh this page shortly.';
+      } else {
+        payment = {
+          amount: Number(paymentRecord.amount),
           email: order.customer_email,
           name: order.customer_name,
           courseName: order.course_name,
-          paymentMethod: "Whop",
-        });
-        emailSent = result.emailResult?.sent === true;
+          orderRef: order.order_ref,
+          method: paymentRecord.payment_method || 'Stripe',
+        };
+        transactionId = typeof session.payment_intent === 'object' ? session.payment_intent?.id || session.id : session.payment_intent || session.id;
+        paidAt = new Date(session.created * 1000).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+        invoiceUrl = `/api/payments/invoice?session_id=${encodeURIComponent(session.id)}`;
+        const emailLog = await query.get('SELECT id FROM email_log WHERE reference_id = ? AND email_type = ?', [`payment:${order.order_ref}:${payment.amount}`, 'payment_confirmation']);
+        emailSent = result.emailResult?.sent === true || Boolean(emailLog);
       }
-      payment = {
-        status: "paid",
-        amount_total: Math.round(Number(order.total_due) * 100),
-        id: paymentId || order.order_ref,
-        metadata: {
-          courseName: order.course_name,
-          customerName: order.customer_name,
-          customerEmail: order.customer_email,
-        },
-        customer_email: order.customer_email,
-      };
-    } else {
-      error = "Order reference not found.";
     }
-  } catch (err) {
-    console.error("Success page error:", err);
-    error = "Unable to verify your order. Please contact support@skystates.us.";
-  }
-} else if (sessionId) {
-  try {
-    const { ok, session, error: sessionError } = await retrievePaidSession(sessionId);
-
-    if (ok && session) {
+  } else if (orderRefParam) {
+    order = await getOrderByRef(orderRefParam);
+    if (order?.status === 'paid') {
+      const record = await query.get('SELECT * FROM order_payments WHERE order_ref = ? ORDER BY created_at DESC LIMIT 1', [order.order_ref]);
       payment = {
-        status: session.payment_status,
-        amount_total: session.amount_total,
-        id: session.id,
-        metadata: session.metadata || {},
-        customer_email: session.customer_email || session.metadata?.customerEmail || "",
+        amount: Number(record?.amount || order.amount_paid),
+        email: order.customer_email,
+        name: order.customer_name,
+        courseName: order.course_name,
+        orderRef: order.order_ref,
+        method: record?.payment_method || 'Online payment',
       };
-      orderRef = session.metadata?.orderRef || session.id || "";
+      transactionId = record?.stripe_session_id || '';
+      paidAt = new Date(record?.created_at || order.updated_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+      if (record && Number(record.amount) > 0) {
+        invoiceUrl = `/api/payments/invoice?order_ref=${encodeURIComponent(order.order_ref)}`;
+        try {
+          const result = await sendPaymentConfirmationEmail({
+            to: order.customer_email,
+            customerName: order.customer_name,
+            courseName: order.course_name,
+            amountPaid: Number(record.amount),
+            totalDue: Number(order.total_due),
+            orderRef: order.order_ref,
+            paymentId: transactionId.replace(/^(razorpay_|whop_)/, ''),
+            paymentMethod: payment.method,
+            gateway: paymentGateway(payment.method),
+            paidAt: new Date(record.created_at || order.updated_at),
+          });
+          emailSent = result.sent || await query.get('SELECT id FROM email_log WHERE reference_id = ? AND email_type = ?', [`payment:${order.order_ref}:${Number(record.amount)}`, 'payment_confirmation']);
+        } catch (mailError) {
+          console.error('Invoice email retry failed:', mailError);
+        }
+      }
     } else {
-      error = sessionError || "Your payment record could not be found. Please contact support if funds were charged.";
+      error = 'This payment has not been confirmed yet. Please check again shortly.';
     }
-  } catch (err) {
-    console.error("Success page error:", err);
-    error = "Unable to verify your payment. Please contact support@skystates.us.";
+  } else {
+    error = 'Missing payment reference.';
   }
-} else {
-  error = "Missing payment reference.";
+} catch (err) {
+  console.error('Payment success page error:', err);
+  error = 'Unable to verify your payment. Please contact support@skystates.us.';
 }
 ---
 
@@ -102,68 +98,60 @@ if (isFreeCheckout) {
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Payment Successful | Sky States</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{payment ? 'Payment Successful' : 'Payment Status'} | Sky States</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="canonical" href="https://skystates.us/checkout/success" />
   </head>
-  <body class="bg-slate-50/50 text-slate-800 font-sans min-h-screen">
+  <body class="bg-slate-50 text-slate-800 font-sans min-h-screen">
     <Header />
-    <main class="max-w-2xl mx-auto px-4 pt-32 pb-16">
-      <section class="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200/80 shadow-sm text-center">
-        {
-          payment && !error ? (
-            <>
-              <div class="mx-auto mb-6 h-16 w-16 rounded-full bg-green-50 border border-green-100 flex items-center justify-center">
-                <span class="text-3xl">✓</span>
+    <main class="max-w-4xl mx-auto px-4 pt-28 pb-16">
+      <section class="relative overflow-hidden bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xl shadow-slate-200/40 text-center">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex items-center justify-center text-[clamp(4rem,12vw,8rem)] font-black tracking-tight text-sky-900/[0.035] -rotate-12 select-none">SKY STATES</div>
+        <div class="relative">
+          {payment ? <>
+            <div class="mx-auto mb-6 h-16 w-16 rounded-full bg-green-50 border border-green-100 flex items-center justify-center"><span class="text-3xl text-green-700">✓</span></div>
+            <h1 class="text-3xl font-extrabold text-slate-900 mb-3">Payment Successful</h1>
+            <p class="text-slate-600 mb-8">{payment.amount > 0 ? `Your payment is confirmed${emailSent ? ' and your invoice has been emailed' : ''}. Thank you for enrolling with Sky States.` : 'Your enrollment is confirmed.'}</p>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-7 text-left text-sm mb-8">
+              <div class="flex flex-wrap justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+                <div><p class="text-xs font-bold tracking-widest text-sky-700">SKY STATES LLC</p><p class="font-bold text-slate-900 text-lg">{payment.amount > 0 ? 'Paid invoice' : 'Enrollment confirmation'}</p><p class="text-xs text-slate-500">1316 Wall St, Suite 2C, Everett, WA 98201, USA</p></div>
+                <div class="sm:text-right"><p class="text-xs text-slate-500">{payment.amount > 0 ? 'Invoice number' : 'Reference'}</p><p class="font-semibold text-slate-900">{payment.amount > 0 ? `INV-${payment.orderRef}` : payment.orderRef}</p></div>
               </div>
-              <h1 class="text-3xl font-extrabold text-slate-900 mb-3">
-                {isProcessing ? "Payment Processing" : "Payment Successful"}
-              </h1>
-              <p class="text-slate-600 mb-6">
-                {
-                  isProcessing
-                    ? <>Your payment is being confirmed. We will email{" "}
-                        {payment.metadata?.customerEmail || payment.customer_email || "you"} once it clears.</>
-                    : payment.amount_total === 0
-                    ? "Your enrollment is confirmed. Our team will follow up with next steps shortly."
-                    : <>Thank you for enrolling with Sky States. A confirmation email has been sent to{" "}
-                        {payment.metadata?.customerEmail || payment.customer_email || "your email"}.</>
-                }
-              </p>
-              <div class="rounded-2xl bg-slate-50 border border-slate-100 p-5 text-left text-sm space-y-2 mb-8">
-                <p><span class="font-semibold text-slate-700">Program:</span> {payment.metadata?.courseName || "Sky States Program"}</p>
-                {
-                  payment.amount_total > 0 && (
-                    <>
-                      <p><span class="font-semibold text-slate-700">Amount paid:</span> ${(payment.amount_total / 100).toFixed(2)} USD</p>
-                      {orderRef && (
-                        <p><span class="font-semibold text-slate-700">Order reference:</span> {orderRef}</p>
-                      )}
-                    </>
-                  )
-                }
-                {!emailSent && payment.amount_total > 0 && (
-                  <p class="text-xs text-amber-600 pt-2">Email delivery pending — save your order reference above.</p>
-                )}
+              <div class="grid sm:grid-cols-2 gap-5 mb-5">
+                <div><p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Billed to</p><p class="font-semibold text-slate-900">{payment.name}</p><p class="text-slate-600">{payment.email}</p></div>
+                <div class="sm:text-right"><p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Payment details</p><p>{paidAt || 'Confirmed'}</p><p>{payment.method}</p>{payment.amount > 0 && <img src={`/assets/invoice/${paymentGateway(payment.method).toLowerCase()}.jpg`} alt={`${paymentGateway(payment.method)} payment gateway`} class="mt-2 h-7 w-auto max-w-28 object-contain sm:ml-auto rounded" />}</div>
               </div>
-              <div class="flex flex-col sm:flex-row gap-3 justify-center">
-                <a href="/" class="inline-flex items-center justify-center h-12 px-6 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs uppercase font-bold tracking-wider transition-all">
-                  Return Home
-                </a>
+              <div class="border-t border-slate-200 pt-4 space-y-2">
+                <p><span class="font-semibold text-slate-700">Program:</span> {payment.courseName}</p>
+                <p><span class="font-semibold text-slate-700">Amount paid:</span> ${payment.amount.toFixed(2)} USD</p>
+                {order && <p><span class="font-semibold text-slate-700">Program total:</span> ${Number(order.total_due).toFixed(2)} USD</p>}
+                {order && payment.amount > 0 && <p><span class="font-semibold text-slate-700">Balance due:</span> ${Math.max(0, Number(order.total_due) - Number(order.amount_paid)).toFixed(2)} USD</p>}
+                <p><span class="font-semibold text-slate-700">Order reference:</span> {payment.orderRef}</p>
+                {transactionId && <p class="break-all"><span class="font-semibold text-slate-700">Transaction ID:</span> {transactionId}</p>}
               </div>
-            </>
-          ) : (
-            <>
-              <h1 class="text-2xl font-bold text-slate-900 mb-3">Payment Status</h1>
-              <p class="text-slate-600 mb-8">{error}</p>
-              <a href="/checkout" class="inline-flex items-center justify-center h-12 px-6 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs uppercase font-bold tracking-wider transition-all">
-                Back to Checkout
-              </a>
-            </>
-          )
-        }
+              {!emailSent && payment.amount > 0 && <p class="text-xs text-amber-700 pt-4">Email delivery is pending. Save your order reference and invoice.</p>}
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+              {invoiceUrl && <a id="invoice-download" href={invoiceUrl} download class="inline-flex items-center justify-center h-12 px-6 bg-sky-700 hover:bg-sky-800 text-white rounded-xl text-xs uppercase font-bold tracking-wider">Download PDF invoice</a>}
+              <a href="/" class="inline-flex items-center justify-center h-12 px-6 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs uppercase font-bold tracking-wider">Return Home</a>
+            </div>
+          </> : <>
+            <h1 class="text-2xl font-bold text-slate-900 mb-3">Payment Status</h1>
+            <p class="text-slate-600 mb-8">{error}</p>
+            <a href="/checkout" class="inline-flex items-center justify-center h-12 px-6 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs uppercase font-bold tracking-wider">Back to Checkout</a>
+          </>}
+        </div>
       </section>
     </main>
+    {invoiceUrl && <script is:inline define:vars={{ invoiceUrl }}>
+      try {
+        const key = `sky-states-invoice:${invoiceUrl}`;
+        if (!sessionStorage.getItem(key)) {
+          sessionStorage.setItem(key, '1');
+          window.addEventListener('load', () => document.getElementById('invoice-download')?.click(), { once: true });
+        }
+      } catch (_) { /* The manual download link remains available. */ }
+    </script>}
     <Footer />
   </body>
 </html>

@@ -55,9 +55,7 @@ Below lg: logo + hamburger (full nav/CTAs in the mobile panel).
       <div class="group relative">
         <button class="nav-link dropdown-trigger">
           Programs
-          <span class="material-symbols-outlined dropdown-caret"
-            >expand_more</span
-          >
+          <svg class="dropdown-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </button>
         <div class="dropdown-menu left-[-1.5rem]">
           <div class="dropdown-header">
@@ -90,10 +88,7 @@ Below lg: logo + hamburger (full nav/CTAs in the mobile panel).
               >
                 <span class="item-title flex items-center justify-between">
                   Specialized Program
-                  <span
-                    class="material-symbols-outlined text-lg opacity-70 group-hover/item:opacity-100 transition-opacity translate-x-1"
-                    >chevron_right</span
-                  >
+                  <svg class="h-4 w-4 flex-none opacity-70 group-hover/item:opacity-100 transition-opacity translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
                 </span>
                 <span class="item-desc">Advanced programs in emerging tech</span
                 >
@@ -147,9 +142,7 @@ Below lg: logo + hamburger (full nav/CTAs in the mobile panel).
       <div class="group relative">
         <button class="nav-link dropdown-trigger">
           Company
-          <span class="material-symbols-outlined dropdown-caret"
-            >expand_more</span
-          >
+          <svg class="dropdown-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </button>
         <div class="dropdown-menu left-[-1.5rem]">
           <div class="dropdown-content">
@@ -182,9 +175,7 @@ Below lg: logo + hamburger (full nav/CTAs in the mobile panel).
         <button class="btn-cta btn-solid dropdown-trigger">
           <span class="xl:hidden">Register</span>
           <span class="hidden xl:inline">Register Now</span>
-          <span class="material-symbols-outlined dropdown-caret"
-            >expand_more</span
-          >
+          <svg class="dropdown-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </button>
         <div class="dropdown-menu right-0 !w-[520px] xl:!w-[620px]">
           <div class="flex">
@@ -255,9 +246,7 @@ Below lg: logo + hamburger (full nav/CTAs in the mobile panel).
         <button class="btn-cta btn-outline dropdown-trigger">
           <span class="xl:hidden">Enroll</span>
           <span class="hidden xl:inline">Enroll Now</span>
-          <span class="material-symbols-outlined dropdown-caret"
-            >expand_more</span
-          >
+          <svg class="dropdown-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </button>
         <div class="dropdown-menu right-0 !w-[520px] xl:!w-[620px]">
           <div class="flex">
@@ -331,9 +320,7 @@ Below lg: logo + hamburger (full nav/CTAs in the mobile panel).
       >
         <span class="hidden xl:inline">LMS Login</span>
         <span class="xl:hidden">LMS</span>
-        <span class="material-symbols-outlined text-[16px] xl:text-[18px]"
-          >login</span
-        >
+        <svg class="h-4 w-4 flex-none xl:h-[18px] xl:w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" /></svg>
       </a>
     </div>
 
@@ -544,7 +531,7 @@ Below lg: logo + hamburger (full nav/CTAs in the mobile panel).
       class="mobile-program-link btn-cta btn-outline mt-2 flex items-center justify-center gap-1.5 font-semibold text-[#1b4a9a]"
     >
       LMS Login
-      <span class="material-symbols-outlined text-base">login</span>
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" /></svg>
     </a>
   </div>
 </div>
@@ -590,7 +577,11 @@ that Tailwind's static class scanner can't safelist automatically. */
   }
 
   .dropdown-caret {
-    @apply ml-0.5 inline-block text-[1rem] transition-transform duration-200 ease-out xl:text-lg;
+    width: 1rem;
+    height: 1rem;
+    margin-left: 0.125rem;
+    flex-shrink: 0;
+    transition: transform 200ms ease-out;
   }
   .group:hover .dropdown-caret {
     @apply rotate-180;

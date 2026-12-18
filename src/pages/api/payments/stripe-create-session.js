@@ -2,7 +2,6 @@ import { getStripe } from '../../../lib/stripe.js';
 import { buildCheckoutSessionParams } from '../../../lib/stripe-checkout.js';
 import { calculateCheckoutTotal } from '../../../lib/pricing.js';
 import { generateOrderRef, createOrder } from '../../../lib/orders.js';
-import { sendCheckoutInitiatedEmail } from '../../../lib/email.js';
 
 export const prerender = false;
 
@@ -93,17 +92,6 @@ export async function POST({ request }) {
         cancelUrl: `${baseSiteUrl}/checkout?${cancelParams.toString()}`,
       }),
     );
-
-    sendCheckoutInitiatedEmail({
-      name,
-      email,
-      courseName,
-      amount: totalDue,
-      gateway: 'Stripe',
-      orderRef,
-      tier: pricing.selectedTier || body.tier,
-      mode: pricing.checkoutMode || body.mode,
-    }).catch((err) => console.warn('Checkout initiated email failed:', err.message));
 
     return json({
       url: session.url,

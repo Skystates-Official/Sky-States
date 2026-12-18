@@ -1,5 +1,4 @@
-import { verifyRazorpaySignature } from '../../../lib/razorpay.js';
-import { sendPaymentSuccessAdminEmail } from '../../../lib/email.js';
+import { verifyRazorpaySignature, finalizeRazorpayPayment } from '../../../lib/razorpay.js';
 
 export const prerender = false;
 
@@ -20,22 +19,9 @@ export async function POST({ request }) {
       return json({ error: 'Invalid Razorpay payment signature.' }, 400);
     }
 
-    sendPaymentSuccessAdminEmail({
-      name: body.name || '',
-      email: body.email || '',
-      courseName: body.courseName || 'Sky States Program',
-      amount: body.amount || 0,
-      gateway: 'Razorpay',
-      orderRef,
-      paymentId,
-    }).catch((err) => console.warn('Payment success admin email failed:', err.message));
-
-    return json({
-      verified: true,
-      orderRef,
-      paymentId,
-      orderId,
-    });
+    const result = await finalizeRazorpayPayment({ orderId, paymentId, orderRef });
+    if (!result.verified) return json({ error: 'Payment capture is still processing. Please check again shortly.' }, 409);
+    return json(result);
   } catch (err) {
     console.error('Razorpay verify error:', err);
     return json({ error: err.message || 'Payment verification failed.' }, 500);

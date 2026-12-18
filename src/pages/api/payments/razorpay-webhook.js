@@ -1,4 +1,4 @@
-import { verifyRazorpayWebhookSignature } from '../../../lib/razorpay.js';
+import { verifyRazorpayWebhookSignature, finalizeRazorpayPayment } from '../../../lib/razorpay.js';
 
 export const prerender = false;
 
@@ -28,7 +28,10 @@ export async function POST({ request }) {
         orderEntity?.notes?.orderRef ||
         '';
       const paymentId = paymentEntity?.id || '';
-      console.log(`Razorpay webhook [${eventType}] verified:`, { orderRef, paymentId });
+      const orderId = paymentEntity?.order_id || orderEntity?.id || '';
+      if (orderRef && orderId && paymentId) {
+        await finalizeRazorpayPayment({ orderId, paymentId, orderRef });
+      }
     } else if (eventType === 'payment.failed') {
       const orderRef = paymentEntity?.notes?.orderRef || '';
       const paymentId = paymentEntity?.id || '';

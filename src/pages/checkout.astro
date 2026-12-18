@@ -1201,7 +1201,7 @@ const pricingConfig = {
                                     "Unable to complete checkout.",
                             );
                         }
-                        window.location.href = "/checkout/success?free=1";
+                        window.location.href = `/checkout/success?order_ref=${encodeURIComponent(freeData.orderRef)}`;
                         return;
                     }
 

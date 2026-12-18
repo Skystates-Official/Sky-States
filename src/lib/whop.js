@@ -354,6 +354,9 @@ export async function finalizeWhopPayment({
       amountPaid: orderAmount,
       totalDue: updatedOrder ? updatedOrder.total_due : orderAmount,
       orderRef: finalOrderRef,
+      paymentId: paymentId || paymentSessionId,
+      paymentMethod,
+      gateway: 'Whop',
     });
   } catch (emailErr) {
     console.warn('Payment confirmation email failed to send:', emailErr.message);

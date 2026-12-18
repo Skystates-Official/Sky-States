@@ -1,6 +1,5 @@
-// STRIPE COMMENTED OUT: Switched to Whop payment method
-// import { getStripe } from './stripe.js';
-// import { formatPaymentMethod } from './stripe-checkout.js';
+import { getStripe } from './stripe.js';
+import { formatPaymentMethod } from './stripe-checkout.js';
 import { generateOrderRef, createOrder, recordOrderPayment, getOrderByRef } from './orders.js';
 import { sendPaymentConfirmationEmail, sendFreeEnrollmentEmail } from './email.js';
 import { query } from '../db/sqlite.js';
@@ -21,6 +20,25 @@ export async function finalizeCheckoutSession(session) {
   );
   if (existingPayment) {
     const order = await getOrderByRef(existingPayment.order_ref);
+    let emailResult = { sent: false, skipped: true, reason: 'already_processed' };
+    if (order?.customer_email) {
+      try {
+        emailResult = await sendPaymentConfirmationEmail({
+          to: order.customer_email,
+          customerName: order.customer_name,
+          courseName: order.course_name,
+          amountPaid: Number(existingPayment.amount),
+          totalDue: Number(order.total_due),
+          orderRef: order.order_ref,
+          paymentId: session.payment_intent?.id || session.id,
+          paymentMethod: existingPayment.payment_method || 'Stripe',
+          gateway: 'Stripe',
+          paidAt: session.created ? new Date(session.created * 1000) : new Date(),
+        });
+      } catch (err) {
+        console.error('Payment confirmation email retry failed:', err);
+      }
+    }
     return {
       order: order
         ? {
@@ -29,7 +47,7 @@ export async function finalizeCheckoutSession(session) {
           }
         : null,
       orderRef: existingPayment.order_ref,
-      emailResult: { sent: false, skipped: true, reason: 'already_processed' },
+      emailResult,
     };
   }
 
@@ -55,33 +73,26 @@ export async function finalizeCheckoutSession(session) {
     stripeSessionId: sessionId,
     amount: amountPaid,
     paymentType: 'full',
-    paymentMethod: 'Whop',
+    paymentMethod: formatPaymentMethod(session.payment_intent?.payment_method?.type || session.payment_method_types?.[0]),
   });
 
-  await query.run(
-    `INSERT IGNORE INTO forms (form_name, data) VALUES (?, ?)`,
-    [
-      'whop_checkout',
-      JSON.stringify({
-        sessionId,
-        orderRef,
-        amount: amountPaid,
-        email,
-        metadata,
-        status: 'paid',
-        createdAt: new Date().toISOString(),
-      }),
-    ]
-  );
-
-  const emailResult = await sendPaymentConfirmationEmail({
-    to: email,
-    customerName: name,
-    courseName,
-    amountPaid,
-    totalDue: updatedOrder.total_due,
-    orderRef,
-  });
+  let emailResult = { sent: false };
+  try {
+    emailResult = await sendPaymentConfirmationEmail({
+      to: email,
+      customerName: name,
+      courseName,
+      amountPaid,
+      totalDue: updatedOrder.total_due,
+      orderRef,
+      paymentId: session.payment_intent?.id || session.id,
+      paymentMethod: formatPaymentMethod(session.payment_intent?.payment_method?.type || session.payment_method_types?.[0]),
+      gateway: 'Stripe',
+      paidAt: session.created ? new Date(session.created * 1000) : new Date(),
+    });
+  } catch (err) {
+    console.error('Payment confirmation email failed:', err);
+  }
 
   return { order: updatedOrder, orderRef, emailResult };
 }
@@ -108,15 +119,17 @@ export async function finalizeFreeCheckout({ email, name, courseName, mode, tier
 }
 
 export async function retrievePaidSession(sessionId) {
-  /* =========================================================================
-   * STRIPE SESSION RETRIEVAL (COMMENTED OUT)
-   * =========================================================================
-   * const stripe = getStripe();
-   * const session = await stripe.checkout.sessions.retrieve(sessionId, {
-   *   expand: ['payment_intent.payment_method'],
-   * });
-   * ...
-   * ========================================================================= */
+  if (typeof sessionId === 'string' && /^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId)) {
+    const stripe = getStripe();
+    const session = await stripe.checkout.sessions.retrieve(sessionId, {
+      expand: ['payment_intent.payment_method'],
+    });
+    if (session.payment_status !== 'paid') {
+      return { ok: false, session: null, error: 'Your payment is still processing. Please check again shortly.' };
+    }
+    const result = await finalizeCheckoutSession(session);
+    return { ok: true, session, ...result };
+  }
 
   // Check local database for payment or order associated with this reference
   const payment = await query.get(

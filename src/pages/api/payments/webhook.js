@@ -1,21 +1,28 @@
-// STRIPE WEBHOOK (COMMENTED OUT - SWAPPED TO WHOP)
-// import { getStripe } from '../../../lib/stripe.js';
-// import { finalizeCheckoutSession } from '../../../lib/checkout.js';
+import { getStripe } from '../../../lib/stripe.js';
+import { finalizeCheckoutSession } from '../../../lib/checkout.js';
 import { query } from '../../../db/sqlite.js';
 import { finalizeWhopPayment, verifyWhopWebhook } from '../../../lib/whop.js';
 
 export const prerender = false;
 
 export async function POST({ request }) {
-  /* =========================================================================
-   * STRIPE WEBHOOK (COMMENTED OUT)
-   * =========================================================================
-   * const stripe = getStripe();
-   * const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
-   * const signature = request.headers.get('stripe-signature');
-   * const rawBody = await request.text();
-   * ...
-   * ========================================================================= */
+  const stripeSignature = request.headers.get('stripe-signature');
+  if (stripeSignature) {
+    const secret = import.meta.env.STRIPE_WEBHOOK_SECRET || process.env.STRIPE_WEBHOOK_SECRET;
+    if (!secret) return new Response('Stripe webhook secret is not configured.', { status: 503 });
+    try {
+      const stripe = getStripe();
+      const event = stripe.webhooks.constructEvent(await request.text(), stripeSignature, secret);
+      if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {
+        const session = await stripe.checkout.sessions.retrieve(event.data.object.id, { expand: ['payment_intent.payment_method'] });
+        if (session.payment_status === 'paid') await finalizeCheckoutSession(session);
+      }
+      return new Response(JSON.stringify({ received: true }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    } catch (error) {
+      console.error('Stripe webhook failed:', error);
+      return new Response('Invalid Stripe webhook or payment processing failed.', { status: 400 });
+    }
+  }
 
   // WHOP WEBHOOK HANDLER
   try {

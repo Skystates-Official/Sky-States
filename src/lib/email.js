@@ -1,5 +1,7 @@
 import nodemailer from 'nodemailer';
+import fs from 'node:fs';
 import { query } from '../db/sqlite.js';
+import { generateInvoicePdf, invoiceAssetPath, paymentGateway } from './invoice.js';
 
 const SITE_URL = import.meta.env?.SITE_URL || process.env.SITE_URL || 'https://skystates.us';
 
@@ -67,7 +69,7 @@ async function wasEmailSent(referenceId, emailType) {
 
 async function markEmailSent(referenceId, emailType, recipient) {
   await query.run(
-    'INSERT OR IGNORE INTO email_log (reference_id, email_type, recipient) VALUES (?, ?, ?)',
+    'INSERT IGNORE INTO email_log (reference_id, email_type, recipient) VALUES (?, ?, ?)',
     [referenceId, emailType, recipient]
   );
 }
@@ -79,11 +81,16 @@ export async function sendPaymentConfirmationEmail({
   amountPaid,
   totalDue,
   orderRef,
+  paymentId = '',
+  paymentMethod = 'Online payment',
+  gateway = '',
+  paidAt = new Date(),
 }) {
   const referenceId = `payment:${orderRef}:${amountPaid}`;
-  if (await wasEmailSent(referenceId, 'payment_confirmation')) {
-    return { sent: false, skipped: true, reason: 'already_sent' };
-  }
+  const customerAlreadySent = await wasEmailSent(referenceId, 'payment_confirmation');
+  const adminTo = (import.meta.env?.PAYMENT_ADMIN_EMAIL || process.env.PAYMENT_ADMIN_EMAIL || import.meta.env?.SMTP_USER || process.env.SMTP_USER || '').trim();
+  const adminAlreadySent = !adminTo || await wasEmailSent(referenceId, 'payment_admin_invoice');
+  if (customerAlreadySent && adminAlreadySent) return { sent: false, skipped: true, reason: 'already_sent' };
 
   const transporter = getTransporter();
   if (!transporter) {
@@ -91,35 +98,84 @@ export async function sendPaymentConfirmationEmail({
     return { sent: false, skipped: true, reason: 'smtp_not_configured' };
   }
 
-  const subject = `Sky States — Payment confirmation (${orderRef})`;
-
+  const safe = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+  const paidDate = new Date(paidAt);
+  const dateLabel = (Number.isNaN(paidDate.getTime()) ? new Date() : paidDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+  const invoiceNumber = `INV-${orderRef}`;
+  const subject = `Payment Successful | Sky States Invoice ${invoiceNumber}`;
+  const gatewayName = paymentGateway(gateway || paymentMethod);
+  const gatewayImage = `${gatewayName.toLowerCase()}.jpg`;
+  const amountLabel = `$${Number(amountPaid).toFixed(2)} USD`;
+  const row = (label, value) => `<tr><td style="padding:10px 0;border-bottom:1px solid #e8eef4;color:#64748b;">${label}</td><td style="padding:10px 0;border-bottom:1px solid #e8eef4;text-align:right;font-weight:600;color:#0f172a;">${safe(value)}</td></tr>`;
   const html = `
-    <div style="font-family: Inter, Arial, sans-serif; color: #0f172a; line-height: 1.6; max-width: 560px;">
-      <h2 style="color: #0369a1; margin-bottom: 8px;">Thank you for your payment</h2>
-      <p>Hi ${customerName || 'there'},</p>
-      <p>We received your payment for <strong>${courseName}</strong>.</p>
-      <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
-        <tr><td style="padding: 8px 0; color: #64748b;">Order reference</td><td style="padding: 8px 0; font-weight: 600;">${orderRef}</td></tr>
-        <tr><td style="padding: 8px 0; color: #64748b;">Amount paid</td><td style="padding: 8px 0; font-weight: 600;">$${Number(amountPaid).toFixed(2)} USD</td></tr>
-        <tr><td style="padding: 8px 0; color: #64748b;">Program total</td><td style="padding: 8px 0;">$${Number(totalDue).toFixed(2)} USD</td></tr>
-      </table>
-      <p>Your enrollment is being processed. Our team will follow up with next steps shortly.</p>
-      <p style="margin-top: 24px;">Questions? Reply to this email or contact us at <a href="mailto:support@skystates.us">support@skystates.us</a>.</p>
-      <p style="font-size: 12px; color: #94a3b8; margin-top: 32px;">Sky States · skystates.us</p>
-    </div>
-  `;
+    <div style="background:#f4f8fb;padding:28px 12px;font-family:Arial,sans-serif;color:#0f172a;">
+      <div style="max-width:600px;margin:auto;background:#fff;border:1px solid #dce7ee;border-radius:14px;overflow:hidden;">
+        <div style="background:#fff;padding:22px 32px;border-bottom:3px solid #036b9f;">
+          <img src="cid:sky-states-logo" alt="Sky States" width="195" style="display:block;width:195px;height:auto;" />
+          <div style="font-size:12px;color:#64748b;margin-top:5px;">Payment receipt &amp; invoice</div>
+        </div>
+        <div style="padding:30px 32px;">
+          <div style="display:inline-block;background:#e8f7ee;color:#166534;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:700;">PAYMENT CONFIRMED</div>
+          <h1 style="font-size:25px;margin:18px 0 8px;">Payment successful</h1>
+          <p style="line-height:1.6;color:#475569;">Hi ${safe(customerName || 'there')}, your payment for <strong>${safe(courseName)}</strong> has been received. Your paid invoice is attached as a PDF.</p>
+          <table style="width:100%;border-collapse:collapse;margin:24px 0;font-size:14px;">
+            ${row('Invoice number', invoiceNumber)}
+            ${row('Payment date', dateLabel)}
+            ${row('Order reference', orderRef)}
+            ${row('Program', courseName)}
+            ${row('Payment method', paymentMethod)}
+            ${paymentId ? row('Transaction ID', paymentId) : ''}
+            ${row('Program total', `$${Number(totalDue).toFixed(2)} USD`)}
+            ${row('Amount paid', amountLabel)}
+          </table>
+          <div style="border:1px solid #e8eef4;border-radius:8px;padding:12px 14px;margin-bottom:20px;"><span style="font-size:12px;color:#64748b;">Payment processed by</span><br><img src="cid:payment-gateway-logo" alt="${safe(gatewayName)}" width="115" style="display:block;width:115px;height:auto;margin-top:7px;" /></div>
+          <p style="font-size:14px;line-height:1.6;color:#475569;">Our team will follow up with enrollment details. Keep this email and the attached invoice for your records.</p>
+          <p style="font-size:14px;line-height:1.6;color:#475569;">Need help? Reply to this email or contact <a href="mailto:support@skystates.us" style="color:#036b9f;">support@skystates.us</a>.</p>
+        </div>
+        <div style="padding:20px 32px;background:#f8fafc;border-top:1px solid #e8eef4;color:#64748b;font-size:12px;line-height:1.6;">
+          Sky States LLC · 1316 Wall St, Suite 2C, Everett, WA 98201, USA<br>skystates.us · (888) 810-2434
+        </div>
+      </div>
+    </div>`;
+  const pdf = generateInvoicePdf({ invoiceNumber, orderRef, customerName, customerEmail: to, courseName, tier: '', checkoutMode: '', couponCode: '', amountPaid, totalDue, balanceDue: Math.max(0, Number(totalDue) - Number(amountPaid)), paymentMethod, gateway: gatewayName, paymentId, paidAt: paidDate });
+  const attachments = [
+    { filename: `${invoiceNumber}.pdf`, content: pdf, contentType: 'application/pdf' },
+    { filename: 'sky-states.jpg', content: fs.readFileSync(invoiceAssetPath('sky-states.jpg')), contentType: 'image/jpeg', cid: 'sky-states-logo' },
+    { filename: gatewayImage, content: fs.readFileSync(invoiceAssetPath(gatewayImage)), contentType: 'image/jpeg', cid: 'payment-gateway-logo' },
+  ];
 
-  await transporter.sendMail({
-    from: getFromAddress(),
-    to,
-    replyTo: import.meta.env?.SMTP_REPLY_TO || process.env.SMTP_REPLY_TO || 'support@skystates.us',
+  let sent = false;
+  if (!customerAlreadySent) {
+    await transporter.sendMail({
+      from: getFromAddress(),
+      to,
+      replyTo: import.meta.env?.SMTP_REPLY_TO || process.env.SMTP_REPLY_TO || 'support@skystates.us',
+      subject,
+      html,
+      text: `Sky States payment confirmed\nInvoice: ${invoiceNumber}\nProgram: ${courseName}\nAmount paid: ${amountLabel}\nOrder: ${orderRef}\nSupport: support@skystates.us`,
+      attachments,
+    });
+    await markEmailSent(referenceId, 'payment_confirmation', to);
+    sent = true;
+  }
 
-    subject,
-    html,
-  });
+  if (adminTo && !adminAlreadySent && adminTo.toLowerCase() !== String(to).toLowerCase()) {
+    try {
+      await transporter.sendMail({
+        from: getFromAddress(),
+        to: adminTo,
+        subject: `Payment Successful | Sky States Invoice ${invoiceNumber}`,
+        html: `<div style="font-family:Arial,sans-serif;color:#0f172a;line-height:1.6;max-width:560px;"><img src="cid:sky-states-logo" alt="Sky States" width="195" style="display:block;width:195px;height:auto;"><h2>Payment successful</h2><p>Invoice <strong>${safe(invoiceNumber)}</strong> is attached for your records.</p><p>Customer: ${safe(customerName)} &lt;${safe(to)}&gt;<br>Program: ${safe(courseName)}<br>Amount paid: ${safe(amountLabel)}<br>Gateway: ${safe(gatewayName)}<br>Transaction: ${safe(paymentId)}</p><img src="cid:payment-gateway-logo" alt="${safe(gatewayName)}" width="115" style="display:block;width:115px;height:auto;margin-top:12px;"></div>`,
+        text: `Payment successful\nInvoice: ${invoiceNumber}\nCustomer: ${customerName} <${to}>\nProgram: ${courseName}\nAmount paid: ${amountLabel}\nGateway: ${gatewayName}\nTransaction: ${paymentId}`,
+        attachments,
+      });
+      await markEmailSent(referenceId, 'payment_admin_invoice', adminTo);
+    } catch (error) {
+      console.error('Admin invoice email failed:', error);
+    }
+  }
 
-  await markEmailSent(referenceId, 'payment_confirmation', to);
-  return { sent: true };
+  return { sent, skipped: !sent };
 }
 
 export async function sendFreeEnrollmentEmail({ to, customerName, courseName, orderRef }) {
