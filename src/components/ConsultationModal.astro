@@ -12,7 +12,7 @@ import Logo from "./Logo.astro";
 >
   <!-- Modal Card -->
   <div
-    class="relative w-full max-w-md max-h-[92dvh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-slate-100 transform scale-95 opacity-0 transition-all duration-300 my-auto"
+    class="relative w-full max-w-md sm:max-w-lg max-h-[92dvh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-slate-100 transform scale-95 opacity-0 transition-all duration-300 my-auto"
     id="consultation-modal-card"
   >
     <!-- Close button -->
@@ -36,21 +36,21 @@ import Logo from "./Logo.astro";
       </svg>
     </button>
 
-    <div class="p-4 sm:p-6 flex flex-col items-center">
+    <div class="p-4 sm:p-5 flex flex-col items-center">
       <!-- Top Center Logo -->
       <div class="mb-1 flex justify-center">
-        <Logo class="h-10 sm:h-12 w-auto" />
+        <Logo class="h-9 sm:h-11 w-auto" />
       </div>
 
-      <h3 class="text-lg sm:text-xl font-bold text-slate-900 text-center mb-1">
+      <h3 class="text-lg sm:text-xl font-bold text-slate-900 text-center mb-0.5">
         Book a Free Career Consultation
       </h3>
-      <p class="text-xs text-slate-500 text-center mb-4 sm:mb-6">
+      <p class="text-xs text-slate-500 text-center mb-3 sm:mb-4">
         Fill out the details below, and our program advisor will get in touch
         with you.
       </p>
 
-      <form id="consultation-form" class="w-full space-y-3">
+      <form id="consultation-form" class="w-full space-y-2.5 sm:space-y-3">
         <!-- Name -->
         <div>
           <label
@@ -147,6 +147,24 @@ import Logo from "./Logo.astro";
             placeholder="Ask us anything..."
             class="w-full px-3.5 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-colors resize-none"
           ></textarea>
+        </div>
+
+        <!-- SMS Consent -->
+        <div class="space-y-1.5 pt-0.5">
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input
+              type="checkbox"
+              id="consult-sms-consent"
+              name="smsConsent"
+              class="mt-0.5 h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500 shrink-0"
+            />
+            <span class="text-xs text-slate-700 leading-snug">
+              I agree to receive informational SMS messages from SKY STATES LLC regarding customer care, account notifications, delivery notifications and security alerts.
+            </span>
+          </label>
+          <p class="text-[11px] text-slate-500 leading-snug pl-6.5">
+            Message frequency may vary. Message and data rates may apply. Reply STOP to opt out or HELP for assistance. Please review our <a href="/privacy-policy" class="text-sky-600 underline hover:text-sky-700">Privacy Policy</a> and <a href="/terms-and-conditions" class="text-sky-600 underline hover:text-sky-700">Terms and Conditions</a>.
+          </p>
         </div>
 
         <!-- Action Buttons -->
