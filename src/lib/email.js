@@ -314,7 +314,7 @@ export async function sendRefundRequestEmail({
 
   const fromAddress =
     import.meta.env?.SMTP_FROM || process.env.SMTP_FROM || '"Sky States" <no-reply@skystates.us>';
-  const toAddress = 'support@skystates.us';
+  const toAddress = 'info@skystates.us';
   const subject = `New 14-Day Refund Request: ${name} (${transactionId})`;
 
   const html = `
