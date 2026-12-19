@@ -94,7 +94,7 @@ export async function POST({ request, clientAddress }) {
       );
     }
 
-    await sendRefundRequestEmail({
+    const result = await sendRefundRequestEmail({
       name,
       email,
       phone,
@@ -104,6 +104,13 @@ export async function POST({ request, clientAddress }) {
       reason,
       details,
     });
+
+    if (!result?.sent) {
+      return json(
+        { error: "Email service is not configured. Please contact support@skystates.us." },
+        500,
+      );
+    }
 
     return json({
       ok: true,
