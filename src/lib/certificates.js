@@ -3,10 +3,10 @@ import { query } from '../db/sqlite.js';
 const SETTINGS_KEY = 'student_certificates';
 
 async function readCertificatesStore() {
-  const rows = await query('SELECT value FROM settings WHERE `key` = ? LIMIT 1', [SETTINGS_KEY]);
-  if (!rows.length || !rows[0].value) return [];
+  const row = await query.get('SELECT value FROM settings WHERE `key` = ? LIMIT 1', [SETTINGS_KEY]);
+  if (!row || !row.value) return [];
   try {
-    const parsed = JSON.parse(rows[0].value);
+    const parsed = JSON.parse(row.value);
     return Array.isArray(parsed) ? parsed : [];
   } catch {
     return [];
@@ -15,7 +15,7 @@ async function readCertificatesStore() {
 
 async function writeCertificatesStore(list) {
   const payload = JSON.stringify(list);
-  await query(
+  await query.run(
     'INSERT INTO settings (`key`, value) VALUES (?, ?) ON DUPLICATE KEY UPDATE value = VALUES(value)',
     [SETTINGS_KEY, payload]
   );

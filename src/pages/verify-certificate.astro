@@ -9,102 +9,165 @@ import '../styles/global.css';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Verify Certificate — Sky States</title>
+    <title>Certificate Verification — Sky States</title>
     <meta
       name="description"
       content="Verify your Sky States LLC certificate using your Certificate Number and Date of Birth, and download your official certificate."
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <body class="bg-[#f8fafc] text-slate-900 min-h-screen flex flex-col" style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif;">
     <Header />
 
-    <main class="flex-1 py-12 px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center">
-      <div class="w-full max-w-md text-center mb-8">
-        <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">
-          Verify Certificate
-        </h1>
-        <p class="mt-2 text-sm text-slate-600">
-          Enter your Certificate Number and Date of Birth to verify and download your certificate.
-        </p>
-      </div>
+    <main class="flex-1 pt-28 pb-10 sm:pt-32 sm:pb-12">
+      <!-- Split Hero + Verification Card -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <!-- Left: Editorial Copy -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-xs text-xs font-semibold text-[#0f3473]">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Official Credential Registry
+            </div>
 
-      <!-- Verification Card -->
-      <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-100 p-6 sm:p-8">
-        <form id="verify-form" class="space-y-5">
-          <div>
-            <label for="certificate_no" class="block text-sm font-semibold text-slate-800 mb-1.5">
-              Certificate Number:
-            </label>
-            <input
-              type="text"
-              id="certificate_no"
-              name="certificate_no"
-              required
-              placeholder="e.g. SKY2026001"
-              class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-colors"
-            />
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-950 tracking-tight leading-[1.1]">
+              Verify Your <span class="text-[#0f3473]">SKY STATES LLC</span> Credential.
+            </h1>
+
+            <p class="text-base text-slate-600 leading-relaxed max-w-lg">
+              Confirm official completion of our industry-focused, AI-driven programs in <strong class="text-slate-800">Data Science &amp; AI</strong>, <strong class="text-slate-800">Cybersecurity &amp; Ethical Hacking</strong>, and <strong class="text-slate-800">DevOps &amp; Cloud Computing</strong>—built with experienced industry experts and real-world projects.
+            </p>
+
+            <!-- 3-Step Strip -->
+            <div class="pt-2 grid grid-cols-3 gap-4 border-t border-slate-200/80">
+              <div>
+                <p class="text-xs font-bold text-[#0f3473]">01</p>
+                <p class="text-xs font-semibold text-slate-800 mt-0.5">Enter ID</p>
+                <p class="text-[11px] text-slate-500">Certificate number</p>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-[#0f3473]">02</p>
+                <p class="text-xs font-semibold text-slate-800 mt-0.5">Confirm DOB</p>
+                <p class="text-[11px] text-slate-500">Date of birth</p>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-[#0f3473]">03</p>
+                <p class="text-xs font-semibold text-slate-800 mt-0.5">Download</p>
+                <p class="text-[11px] text-slate-500">Official image</p>
+              </div>
+            </div>
           </div>
 
-          <div>
-            <label for="dob" class="block text-sm font-semibold text-slate-800 mb-1.5">
-              Date of Birth:
-            </label>
-            <input
-              type="date"
-              id="dob"
-              name="dob"
-              required
-              class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-colors"
-            />
+          <!-- Right: Verification Card -->
+          <div class="lg:col-span-6">
+            <div class="bg-white rounded-2xl shadow-[0_20px_50px_rgba(15,52,115,0.08)] border border-slate-200/80 p-6 sm:p-8">
+              <div class="mb-6">
+                <h2 class="text-lg font-bold text-slate-900">Credential Lookup</h2>
+                <p class="text-xs text-slate-500 mt-1">All fields are required to retrieve your record.</p>
+              </div>
+
+              <form id="verify-form" class="space-y-5">
+                <div>
+                  <label for="certificate_no" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                    Certificate Number
+                  </label>
+                  <input
+                    type="text"
+                    id="certificate_no"
+                    name="certificate_no"
+                    required
+                    placeholder="e.g. SKY2026001"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0f3473]/15 focus:border-[#0f3473] transition-all"
+                  />
+                </div>
+
+                <div>
+                  <label for="dob" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                    Date of Birth
+                  </label>
+                  <input
+                    type="date"
+                    id="dob"
+                    name="dob"
+                    required
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-medium text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0f3473]/15 focus:border-[#0f3473] transition-all"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  id="verify-btn"
+                  class="w-full py-3.5 rounded-xl bg-[#0f3473] hover:bg-[#0b2757] text-white font-bold text-sm tracking-wide transition-colors shadow-sm cursor-pointer"
+                >
+                  Verify Certificate
+                </button>
+
+                <p id="verify-error" class="hidden text-xs text-rose-600 font-semibold text-center pt-1"></p>
+              </form>
+            </div>
           </div>
-
-          <button
-            type="submit"
-            id="verify-btn"
-            class="w-full py-3 rounded-lg bg-[#0f3473] hover:bg-[#1b4a9a] text-white font-semibold text-sm transition-colors shadow-md cursor-pointer"
-          >
-            Verify
-          </button>
-
-          <p id="verify-error" class="hidden text-xs text-rose-600 font-medium text-center"></p>
-        </form>
-      </div>
-
-      <!-- Verified Result -->
-      <div
-        id="verify-result"
-        class="hidden w-full max-w-2xl mt-8 bg-white rounded-2xl shadow-xl border border-emerald-200 p-6 sm:p-8 space-y-5"
-      >
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
-          <div>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-              Verified Certificate
-            </span>
-            <h2 id="res-name" class="text-xl font-bold text-slate-900 mt-2"></h2>
-            <p id="res-meta" class="text-sm text-slate-600"></p>
-          </div>
-
-          <a
-            id="download-cert-btn"
-            href="#"
-            download="certificate.png"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm transition-colors shadow-sm shrink-0"
-          >
-            Download Certificate
-          </a>
         </div>
 
-        <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
-          <img
-            id="res-image"
-            src=""
-            alt="Verified Student Certificate"
-            class="w-full h-auto object-contain"
-          />
+        <!-- Verified Result -->
+        <div
+          id="verify-result"
+          class="hidden mt-12 bg-white rounded-2xl shadow-[0_20px_50px_rgba(15,52,115,0.08)] border border-emerald-200 p-6 sm:p-8 space-y-6"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-100 pb-5">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                ✓ Verified Credential
+              </span>
+              <h2 id="res-name" class="text-2xl font-extrabold text-slate-950 mt-2.5"></h2>
+              <p id="res-meta" class="text-sm text-slate-600 mt-0.5"></p>
+            </div>
+
+            <a
+              id="download-cert-btn"
+              href="#"
+              download="certificate.png"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0f3473] hover:bg-[#0b2757] text-white font-bold text-sm transition-colors shadow-sm shrink-0"
+            >
+              Download Certificate
+            </a>
+          </div>
+
+          <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+            <img
+              id="res-image"
+              src=""
+              alt="Verified Student Certificate"
+              class="w-full h-auto object-contain"
+            />
+          </div>
         </div>
-      </div>
+      </section>
+
+      <!-- Support Strip -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+        <div class="rounded-2xl bg-slate-900 text-white px-6 py-6 sm:px-8 sm:py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-sm font-bold">Need help locating your certificate?</p>
+            <p class="text-xs text-slate-400 mt-0.5">Contact our student records team for assistance.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-sm font-semibold">
+            <a href="mailto:info@skystates.us" class="text-sky-400 hover:text-sky-300 transition-colors">
+              info@skystates.us
+            </a>
+            <span class="text-slate-600">|</span>
+            <a href="tel:+18888102434" class="text-white hover:text-sky-300 transition-colors">
+              +1 (888) 810-2434
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
 
     <Footer />
@@ -165,7 +228,7 @@ import '../styles/global.css';
           errorEl.classList.remove('hidden');
         } finally {
           verifyBtn.disabled = false;
-          verifyBtn.textContent = 'Verify';
+          verifyBtn.textContent = 'Verify Certificate';
         }
       });
     </script>
