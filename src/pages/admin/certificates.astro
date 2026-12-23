@@ -1,0 +1,235 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+---
+
+<AdminLayout title="Certificates">
+  <div class="space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h1 class="font-headline-lg text-on-surface">Student Certificates</h1>
+        <p class="text-sm text-on-surface-variant">
+          Upload qualified student certificates to Cloudflare R2 so students can verify and download them.
+        </p>
+      </div>
+    </div>
+
+    <!-- Upload Form -->
+    <div class="bg-surface p-6 rounded-xl border border-outline-variant shadow-sm">
+      <h2 class="text-base font-bold text-on-surface mb-4">Upload New Certificate</h2>
+      <form id="cert-upload-form" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div>
+          <label for="certificate_no" class="block text-xs font-semibold text-on-surface-variant uppercase mb-1">
+            Certificate Number *
+          </label>
+          <input
+            type="text"
+            id="certificate_no"
+            name="certificate_no"
+            required
+            placeholder="e.g. SKY2026001"
+            class="w-full px-3.5 py-2 rounded-lg border border-outline-variant bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+          />
+        </div>
+
+        <div>
+          <label for="student_name" class="block text-xs font-semibold text-on-surface-variant uppercase mb-1">
+            Student Name *
+          </label>
+          <input
+            type="text"
+            id="student_name"
+            name="student_name"
+            required
+            placeholder="Full Name"
+            class="w-full px-3.5 py-2 rounded-lg border border-outline-variant bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+          />
+        </div>
+
+        <div>
+          <label for="dob" class="block text-xs font-semibold text-on-surface-variant uppercase mb-1">
+            Date of Birth *
+          </label>
+          <input
+            type="date"
+            id="dob"
+            name="dob"
+            required
+            class="w-full px-3.5 py-2 rounded-lg border border-outline-variant bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+          />
+        </div>
+
+        <div>
+          <label for="program" class="block text-xs font-semibold text-on-surface-variant uppercase mb-1">
+            Program / Course
+          </label>
+          <input
+            type="text"
+            id="program"
+            name="program"
+            placeholder="e.g. Data Science & AI"
+            class="w-full px-3.5 py-2 rounded-lg border border-outline-variant bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+          />
+        </div>
+
+        <div>
+          <label for="issue_date" class="block text-xs font-semibold text-on-surface-variant uppercase mb-1">
+            Issue Date
+          </label>
+          <input
+            type="date"
+            id="issue_date"
+            name="issue_date"
+            class="w-full px-3.5 py-2 rounded-lg border border-outline-variant bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+          />
+        </div>
+
+        <div>
+          <label for="file" class="block text-xs font-semibold text-on-surface-variant uppercase mb-1">
+            Certificate Image (PNG/JPG/WEBP) *
+          </label>
+          <input
+            type="file"
+            id="file"
+            name="file"
+            accept="image/png,image/jpeg,image/webp"
+            required
+            class="w-full px-3 py-1.5 rounded-lg border border-outline-variant bg-white text-sm"
+          />
+        </div>
+
+        <div class="md:col-span-2 lg:col-span-3 flex items-center gap-4 pt-2">
+          <button
+            type="submit"
+            id="upload-btn"
+            class="bg-primary text-on-primary px-5 py-2.5 rounded-lg font-semibold text-sm hover:opacity-90 transition-opacity"
+          >
+            Upload Certificate
+          </button>
+          <span id="upload-status" class="text-sm font-medium"></span>
+        </div>
+      </form>
+    </div>
+
+    <!-- Certificates Table -->
+    <div class="bg-surface rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+      <div class="p-4 border-b border-outline-variant flex items-center justify-between">
+        <h2 class="text-base font-bold text-on-surface">Uploaded Certificates</h2>
+        <button id="refresh-certs" class="text-xs font-semibold text-primary hover:underline">
+          Refresh
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b border-outline-variant">
+            <tr>
+              <th class="px-4 py-3">Certificate No</th>
+              <th class="px-4 py-3">Student Name</th>
+              <th class="px-4 py-3">DOB</th>
+              <th class="px-4 py-3">Program</th>
+              <th class="px-4 py-3">Image</th>
+              <th class="px-4 py-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="certs-tbody" class="divide-y divide-slate-100">
+            <tr>
+              <td colspan="6" class="px-4 py-6 text-center text-slate-400">Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</AdminLayout>
+
+<script>
+  const form = document.getElementById('cert-upload-form') as HTMLFormElement;
+  const uploadBtn = document.getElementById('upload-btn') as HTMLButtonElement;
+  const statusEl = document.getElementById('upload-status');
+  const tbody = document.getElementById('certs-tbody');
+  const refreshBtn = document.getElementById('refresh-certs');
+
+  async function loadCertificates() {
+    if (!tbody) return;
+    try {
+      const res = await fetch('/api/certificates');
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to load');
+
+      const certs = data.certificates || [];
+      if (certs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">No certificates uploaded yet.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = certs
+        .map(
+          (c: any) => `
+          <tr class="hover:bg-slate-50/60">
+            <td class="px-4 py-3 font-mono font-semibold text-slate-800">${c.certificate_no}</td>
+            <td class="px-4 py-3 text-slate-700">${c.student_name}</td>
+            <td class="px-4 py-3 text-slate-600">${c.dob}</td>
+            <td class="px-4 py-3 text-slate-600">${c.program || '-'}</td>
+            <td class="px-4 py-3">
+              <a href="${c.image_url}" target="_blank" rel="noopener noreferrer" class="text-sky-600 font-semibold hover:underline">
+                View
+              </a>
+            </td>
+            <td class="px-4 py-3 text-right">
+              <button data-delete-id="${c.id}" class="text-rose-600 hover:text-rose-700 font-semibold text-xs">
+                Delete
+              </button>
+            </td>
+          </tr>
+        `
+        )
+        .join('');
+
+      tbody.querySelectorAll('[data-delete-id]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = (btn as HTMLElement).getAttribute('data-delete-id');
+          if (!id || !confirm('Delete this certificate?')) return;
+          const delRes = await fetch('/api/certificates', {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: Number(id) }),
+          });
+          if (delRes.ok) loadCertificates();
+        });
+      });
+    } catch (err: any) {
+      tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-6 text-center text-rose-500">${err.message}</td></tr>`;
+    }
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!statusEl || !uploadBtn) return;
+
+    uploadBtn.disabled = true;
+    statusEl.textContent = 'Uploading to Cloudflare R2...';
+    statusEl.className = 'text-sm font-medium text-slate-500';
+
+    try {
+      const formData = new FormData(form);
+      const res = await fetch('/api/certificates', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Upload failed');
+
+      statusEl.textContent = 'Certificate uploaded successfully!';
+      statusEl.className = 'text-sm font-medium text-emerald-600';
+      form.reset();
+      await loadCertificates();
+    } catch (err: any) {
+      statusEl.textContent = err.message || 'Upload failed';
+      statusEl.className = 'text-sm font-medium text-rose-600';
+    } finally {
+      uploadBtn.disabled = false;
+    }
+  });
+
+  refreshBtn?.addEventListener('click', loadCertificates);
+  loadCertificates();
+</script>

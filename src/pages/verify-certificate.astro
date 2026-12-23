@@ -1,0 +1,173 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify Certificate — Sky States</title>
+    <meta
+      name="description"
+      content="Verify your Sky States LLC certificate using your Certificate Number and Date of Birth, and download your official certificate."
+    />
+  </head>
+  <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+    <Header />
+
+    <main class="flex-1 py-12 px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center">
+      <div class="w-full max-w-md text-center mb-8">
+        <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">
+          Verify Certificate
+        </h1>
+        <p class="mt-2 text-sm text-slate-600">
+          Enter your Certificate Number and Date of Birth to verify and download your certificate.
+        </p>
+      </div>
+
+      <!-- Verification Card -->
+      <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-100 p-6 sm:p-8">
+        <form id="verify-form" class="space-y-5">
+          <div>
+            <label for="certificate_no" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Certificate Number:
+            </label>
+            <input
+              type="text"
+              id="certificate_no"
+              name="certificate_no"
+              required
+              placeholder="e.g. SKY2026001"
+              class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-colors"
+            />
+          </div>
+
+          <div>
+            <label for="dob" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Date of Birth:
+            </label>
+            <input
+              type="date"
+              id="dob"
+              name="dob"
+              required
+              class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-colors"
+            />
+          </div>
+
+          <button
+            type="submit"
+            id="verify-btn"
+            class="w-full py-3 rounded-lg bg-[#0f3473] hover:bg-[#1b4a9a] text-white font-semibold text-sm transition-colors shadow-md cursor-pointer"
+          >
+            Verify
+          </button>
+
+          <p id="verify-error" class="hidden text-xs text-rose-600 font-medium text-center"></p>
+        </form>
+      </div>
+
+      <!-- Verified Result -->
+      <div
+        id="verify-result"
+        class="hidden w-full max-w-2xl mt-8 bg-white rounded-2xl shadow-xl border border-emerald-200 p-6 sm:p-8 space-y-5"
+      >
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              Verified Certificate
+            </span>
+            <h2 id="res-name" class="text-xl font-bold text-slate-900 mt-2"></h2>
+            <p id="res-meta" class="text-sm text-slate-600"></p>
+          </div>
+
+          <a
+            id="download-cert-btn"
+            href="#"
+            download="certificate.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm transition-colors shadow-sm shrink-0"
+          >
+            Download Certificate
+          </a>
+        </div>
+
+        <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+          <img
+            id="res-image"
+            src=""
+            alt="Verified Student Certificate"
+            class="w-full h-auto object-contain"
+          />
+        </div>
+      </div>
+    </main>
+
+    <Footer />
+
+    <script>
+      const form = document.getElementById('verify-form') as HTMLFormElement;
+      const verifyBtn = document.getElementById('verify-btn') as HTMLButtonElement;
+      const errorEl = document.getElementById('verify-error');
+      const resultEl = document.getElementById('verify-result');
+      const resName = document.getElementById('res-name');
+      const resMeta = document.getElementById('res-meta');
+      const resImage = document.getElementById('res-image') as HTMLImageElement;
+      const downloadBtn = document.getElementById('download-cert-btn') as HTMLAnchorElement;
+
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!verifyBtn || !errorEl || !resultEl) return;
+
+        errorEl.classList.add('hidden');
+        resultEl.classList.add('hidden');
+        verifyBtn.disabled = true;
+        verifyBtn.textContent = 'Verifying...';
+
+        try {
+          const formData = new FormData(form);
+          const res = await fetch('/api/verify-certificate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              certificate_no: formData.get('certificate_no'),
+              dob: formData.get('dob'),
+            }),
+          });
+
+          const data = await res.json();
+          if (!res.ok || !data.verified) {
+            throw new Error(data.error || 'Certificate not found.');
+          }
+
+          const cert = data.certificate;
+          if (resName) resName.textContent = cert.student_name;
+          if (resMeta) {
+            const parts = [`Certificate No: ${cert.certificate_no}`];
+            if (cert.program) parts.push(cert.program);
+            if (cert.issue_date) parts.push(`Issued: ${cert.issue_date}`);
+            resMeta.textContent = parts.join(' · ');
+          }
+          if (resImage) resImage.src = cert.image_url;
+          if (downloadBtn) {
+            downloadBtn.href = cert.image_url;
+            downloadBtn.setAttribute('download', `${cert.certificate_no}-certificate`);
+          }
+
+          resultEl.classList.remove('hidden');
+          resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (err: any) {
+          errorEl.textContent = err.message || 'Unable to verify certificate.';
+          errorEl.classList.remove('hidden');
+        } finally {
+          verifyBtn.disabled = false;
+          verifyBtn.textContent = 'Verify';
+        }
+      });
+    </script>
+  </body>
+</html>
