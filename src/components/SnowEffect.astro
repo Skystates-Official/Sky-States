@@ -1,0 +1,189 @@
+---
+// Decorative snowfall overlay. It never blocks clicks and sits below the
+// header (z-1000000), the consultation modal (z-100) and the video lightbox.
+---
+
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+<style>
+  #snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+  }
+</style>
+
+<script>
+  const canvas = document.getElementById("snow-canvas") as HTMLCanvasElement | null;
+  const ctx = canvas?.getContext("2d");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (canvas && ctx) {
+    const SPRITE = 128;
+    const rand = (min: number, max: number) => min + Math.random() * (max - min);
+
+    // Draw each crystal design once, then reuse it as an image every frame.
+    function makeCrystal(branches: [number, number][], tip: number) {
+      const sprite = document.createElement("canvas");
+      sprite.width = sprite.height = SPRITE;
+      const g = sprite.getContext("2d")!;
+      const arm = SPRITE * 0.4;
+
+      g.translate(SPRITE / 2, SPRITE / 2);
+      g.lineCap = "round";
+      g.shadowColor = "rgba(56, 189, 248, 0.55)";
+      g.shadowBlur = 6;
+
+      // A wider blue pass under a pale core gives an icy, frosted edge.
+      for (const [color, width] of [["#56c5f5", 5], ["#d6f0fe", 1.5]] as const) {
+        g.strokeStyle = g.fillStyle = color;
+        g.lineWidth = width;
+        for (let i = 0; i < 6; i++) {
+          g.beginPath();
+          g.moveTo(0, 0);
+          g.lineTo(0, -arm);
+          for (const [at, length] of branches) {
+            const y = -arm * at;
+            const dx = arm * length * 0.87;
+            const dy = arm * length * 0.5;
+            g.moveTo(-dx, y - dy);
+            g.lineTo(0, y);
+            g.lineTo(dx, y - dy);
+          }
+          g.stroke();
+          if (tip) {
+            g.beginPath();
+            g.arc(0, -arm, tip * (width / 5), 0, Math.PI * 2);
+            g.fill();
+          }
+          g.rotate(Math.PI / 3);
+        }
+      }
+      return sprite;
+    }
+
+    // Soft round flake for the distant, out-of-focus layer.
+    function makeSoftDot() {
+      const sprite = document.createElement("canvas");
+      sprite.width = sprite.height = SPRITE;
+      const g = sprite.getContext("2d")!;
+      const half = SPRITE / 2;
+      const gradient = g.createRadialGradient(half, half, 0, half, half, half);
+      gradient.addColorStop(0, "rgba(125, 211, 252, 1)");
+      gradient.addColorStop(0.45, "rgba(186, 230, 253, 0.85)");
+      gradient.addColorStop(1, "rgba(186, 230, 253, 0)");
+      g.fillStyle = gradient;
+      g.fillRect(0, 0, SPRITE, SPRITE);
+      return sprite;
+    }
+
+    const crystals = [
+      makeCrystal([[0.4, 0.3], [0.68, 0.24]], 7),
+      makeCrystal([[0.55, 0.38]], 0),
+      makeCrystal([[0.3, 0.2], [0.52, 0.3], [0.76, 0.18]], 5),
+    ];
+    const dot = makeSoftDot();
+
+    type Flake = {
+      image: HTMLCanvasElement;
+      x: number;
+      y: number;
+      size: number;
+      speed: number;
+      sway: number;
+      phase: number;
+      angle: number;
+      spin: number;
+      alpha: number;
+    };
+
+    let flakes: Flake[] = [];
+    let width = 0;
+    let height = 0;
+    let frame = 0;
+    let last = 0;
+
+    // Three depth layers: many tiny dots, some small crystals, a few large ones.
+    function createFlake(layer: number): Flake {
+      const [minSize, maxSize, minSpeed, maxSpeed, alpha] = [
+        [4, 9, 18, 32, 0.75],
+        [15, 24, 30, 48, 0.85],
+        [32, 50, 42, 62, 0.8],
+      ][layer];
+      return {
+        image: layer === 0 ? dot : crystals[Math.floor(rand(0, crystals.length))],
+        x: rand(0, width),
+        y: rand(-height, height),
+        size: rand(minSize, maxSize),
+        speed: rand(minSpeed, maxSpeed),
+        sway: rand(8, 28),
+        phase: rand(0, Math.PI * 2),
+        angle: rand(0, Math.PI * 2),
+        spin: rand(-0.5, 0.5),
+        alpha,
+      };
+    }
+
+    function resize() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const widthChanged = canvas!.clientWidth !== width;
+      width = canvas!.clientWidth;
+      height = canvas!.clientHeight;
+      canvas!.width = width * ratio;
+      canvas!.height = height * ratio;
+      ctx!.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      // Mobile address bars change only the height; keep the flakes then.
+      if (widthChanged) {
+        const total = Math.min(Math.round(width / 12), 130);
+        flakes = Array.from({ length: total }, (_, i) =>
+          createFlake(i % 10 < 6 ? 0 : i % 10 < 9 ? 1 : 2),
+        );
+      }
+    }
+
+    function draw(time: number) {
+      const delta = Math.min((time - last) / 1000, 0.05);
+      last = time;
+      const wind = Math.sin(time / 6000) * 14;
+      ctx!.clearRect(0, 0, width, height);
+
+      for (const flake of flakes) {
+        flake.y += flake.speed * delta;
+        flake.x += wind * (flake.size / 50) * delta;
+        flake.angle += flake.spin * delta;
+        if (flake.y > height + flake.size) {
+          flake.y = -flake.size;
+          flake.x = rand(0, width);
+        }
+        if (flake.x > width + flake.size) flake.x = -flake.size;
+        if (flake.x < -flake.size) flake.x = width + flake.size;
+
+        const x = flake.x + Math.sin(time / 1400 + flake.phase) * flake.sway;
+        ctx!.save();
+        ctx!.globalAlpha = flake.alpha;
+        ctx!.translate(x, flake.y);
+        ctx!.rotate(flake.angle);
+        ctx!.drawImage(flake.image, -flake.size / 2, -flake.size / 2, flake.size, flake.size);
+        ctx!.restore();
+      }
+      frame = requestAnimationFrame(draw);
+    }
+
+    function start() {
+      cancelAnimationFrame(frame);
+      ctx!.clearRect(0, 0, width, height);
+      if (reducedMotion.matches) return;
+      last = performance.now();
+      frame = requestAnimationFrame(draw);
+    }
+
+    resize();
+    start();
+    window.addEventListener("resize", resize);
+    reducedMotion.addEventListener("change", start);
+  }
+</script>

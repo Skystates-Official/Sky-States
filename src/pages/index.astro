@@ -5,6 +5,7 @@ import Footer from "../components/Footer.astro";
 import EmployerLogoMarquee from "../components/EmployerLogoMarquee.astro";
 import homepageData from "../data/homepage.json";
 import ConsultationModal from "../components/ConsultationModal.astro";
+import SnowEffect from "../components/SnowEffect.astro";
 
 const {
   hero,
@@ -197,6 +198,7 @@ const courseNameMap: Record<string, string> = {
   >
     <!-- TopAppBar -->
     <Header />
+    <SnowEffect />
     <!-- Hero Section -->
     <section
       class="relative min-h-[80vh] flex flex-col items-center overflow-hidden bg-white pt-24 md:pt-28 lg:pt-32"
