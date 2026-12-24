@@ -30,7 +30,7 @@ export async function POST({ request }) {
     const formData = await request.formData();
     const certificateNo = String(formData.get('certificate_no') || '').trim().toUpperCase();
     const studentName = String(formData.get('student_name') || '').trim();
-    const dob = String(formData.get('dob') || '').trim();
+    const email = String(formData.get('email') || '').trim().toLowerCase();
     const program = String(formData.get('program') || '').trim();
     const issueDate = String(formData.get('issue_date') || '').trim();
     const file = formData.get('file');
@@ -41,8 +41,8 @@ export async function POST({ request }) {
     if (!studentName) {
       return json({ error: 'Student name is required.' }, 400);
     }
-    if (!dob || !/^\d{4}-\d{2}-\d{2}$/.test(dob)) {
-      return json({ error: 'Valid Date of Birth (YYYY-MM-DD) is required.' }, 400);
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return json({ error: 'Valid student email is required.' }, 400);
     }
     if (!file || typeof file === 'string' || file.size === 0) {
       return json({ error: 'Certificate image file is required.' }, 400);
@@ -64,7 +64,7 @@ export async function POST({ request }) {
     await createCertificate({
       certificate_no: certificateNo,
       student_name: studentName,
-      dob,
+      email,
       program,
       issue_date: issueDate || null,
       r2_key: key,

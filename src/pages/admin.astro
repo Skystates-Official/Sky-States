@@ -1321,8 +1321,8 @@ const statsHowTos = howTos.length;
                             <input type="text" id="admin-cert-name" name="student_name" required placeholder="Full Name" class="w-full px-3.5 py-2 rounded-lg border border-outline-variant bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/20" />
                         </div>
                         <div>
-                            <label for="admin-cert-dob" class="block text-xs font-semibold text-on-surface-variant uppercase mb-1">Date of Birth *</label>
-                            <input type="date" id="admin-cert-dob" name="dob" required class="w-full px-3.5 py-2 rounded-lg border border-outline-variant bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/20" />
+                            <label for="admin-cert-email" class="block text-xs font-semibold text-on-surface-variant uppercase mb-1">Student Email *</label>
+                            <input type="email" id="admin-cert-email" name="email" required placeholder="student@example.com" class="w-full px-3.5 py-2 rounded-lg border border-outline-variant bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/20" />
                         </div>
                         <div>
                             <label for="admin-cert-program" class="block text-xs font-semibold text-on-surface-variant uppercase mb-1">Program / Course</label>
@@ -1356,7 +1356,7 @@ const statsHowTos = howTos.length;
                                 <tr>
                                     <th class="px-4 py-3">Certificate No</th>
                                     <th class="px-4 py-3">Student Name</th>
-                                    <th class="px-4 py-3">DOB</th>
+                                    <th class="px-4 py-3">Email</th>
                                     <th class="px-4 py-3">Program</th>
                                     <th class="px-4 py-3">Image</th>
                                     <th class="px-4 py-3 text-right">Actions</th>
@@ -5225,7 +5225,7 @@ window.loadAdminCertificates = async function() {
             <tr class="hover:bg-slate-50/60">
                 <td class="px-4 py-3 font-mono font-semibold text-slate-800">${c.certificate_no}</td>
                 <td class="px-4 py-3 text-slate-700">${c.student_name}</td>
-                <td class="px-4 py-3 text-slate-600">${c.dob}</td>
+                <td class="px-4 py-3 text-slate-600">${c.email || c.dob || '-'}</td>
                 <td class="px-4 py-3 text-slate-600">${c.program || '-'}</td>
                 <td class="px-4 py-3"><a href="${c.image_url}" target="_blank" rel="noopener noreferrer" class="text-sky-600 font-semibold hover:underline">View</a></td>
                 <td class="px-4 py-3 text-right"><button type="button" onclick="deleteAdminCertificate(${c.id})" class="text-rose-600 hover:text-rose-700 font-semibold text-xs">Delete</button></td>

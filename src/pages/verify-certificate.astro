@@ -52,8 +52,8 @@ import '../styles/global.css';
               </div>
               <div>
                 <p class="text-xs font-bold text-[#0f3473]">02</p>
-                <p class="text-xs font-semibold text-slate-800 mt-0.5">Confirm DOB</p>
-                <p class="text-[11px] text-slate-500">Date of birth</p>
+                <p class="text-xs font-semibold text-slate-800 mt-0.5">Confirm Email</p>
+                <p class="text-[11px] text-slate-500">Registered email</p>
               </div>
               <div>
                 <p class="text-xs font-bold text-[#0f3473]">03</p>
@@ -87,15 +87,16 @@ import '../styles/global.css';
                 </div>
 
                 <div>
-                  <label for="dob" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
-                    Date of Birth
+                  <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                    Email Address
                   </label>
                   <input
-                    type="date"
-                    id="dob"
-                    name="dob"
+                    type="email"
+                    id="email"
+                    name="email"
                     required
-                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-medium text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0f3473]/15 focus:border-[#0f3473] transition-all"
+                    placeholder="student@example.com"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0f3473]/15 focus:border-[#0f3473] transition-all"
                   />
                 </div>
 
@@ -198,7 +199,7 @@ import '../styles/global.css';
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               certificate_no: formData.get('certificate_no'),
-              dob: formData.get('dob'),
+              email: formData.get('email'),
             }),
           });
 

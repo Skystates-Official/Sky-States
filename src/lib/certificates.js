@@ -34,7 +34,7 @@ export async function getCertificateById(id) {
 export async function createCertificate({
   certificate_no,
   student_name,
-  dob,
+  email,
   program = '',
   issue_date = null,
   r2_key,
@@ -42,6 +42,7 @@ export async function createCertificate({
 }) {
   const list = await readCertificatesStore();
   const normalizedNo = String(certificate_no).trim().toUpperCase();
+  const normalizedEmail = String(email).trim().toLowerCase();
 
   if (list.some((c) => String(c.certificate_no).trim().toUpperCase() === normalizedNo)) {
     const err = new Error('Duplicate certificate_no');
@@ -54,7 +55,7 @@ export async function createCertificate({
     id: nextId,
     certificate_no: normalizedNo,
     student_name,
-    dob,
+    email: normalizedEmail,
     program,
     issue_date: issue_date || null,
     r2_key,
@@ -71,14 +72,15 @@ export async function deleteCertificateById(id) {
   await writeCertificatesStore(filtered);
 }
 
-export async function verifyCertificate(certificateNo, dob) {
+export async function verifyCertificate(certificateNo, email) {
   const list = await readCertificatesStore();
   const normalizedNo = String(certificateNo).trim().toUpperCase();
+  const normalizedEmail = String(email).trim().toLowerCase();
   return (
     list.find(
       (c) =>
         String(c.certificate_no).trim().toUpperCase() === normalizedNo &&
-        String(c.dob).trim() === String(dob).trim()
+        String(c.email || '').trim().toLowerCase() === normalizedEmail
     ) || null
   );
 }

@@ -13,21 +13,21 @@ export async function POST({ request }) {
   try {
     const body = await request.json();
     const certificateNo = String(body.certificate_no || '').trim();
-    const dob = String(body.dob || '').trim();
+    const email = String(body.email || '').trim().toLowerCase();
 
     if (!certificateNo) {
       return json({ verified: false, error: 'Please enter your Certificate Number.' }, 400);
     }
-    if (!dob || !/^\d{4}-\d{2}-\d{2}$/.test(dob)) {
-      return json({ verified: false, error: 'Please enter a valid Date of Birth.' }, 400);
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return json({ verified: false, error: 'Please enter a valid Email Address.' }, 400);
     }
 
-    const cert = await verifyCertificate(certificateNo, dob);
+    const cert = await verifyCertificate(certificateNo, email);
     if (!cert) {
       return json(
         {
           verified: false,
-          error: 'No matching certificate found. Please check your Certificate Number and Date of Birth.',
+          error: 'No matching certificate found. Please check your Certificate Number and Email Address.',
         },
         404
       );
