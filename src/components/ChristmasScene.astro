@@ -1,0 +1,296 @@
+---
+// Decorative Santa sleigh and corner snowmen. Pure SVG + CSS, never blocks clicks.
+
+// Three reindeer; the last one leads and has the red nose.
+const reindeer = [
+  { x: 232, delay: 0 },
+  { x: 352, delay: -0.22 },
+  { x: 472, delay: -0.44, lead: true },
+];
+
+// hip = where the leg joins the body; phase staggers the gallop.
+const legs = [
+  { hip: [34, 96], phase: -0.12, far: true, back: true },
+  { hip: [78, 96], phase: -0.47, far: true, back: false },
+  { hip: [28, 98], phase: 0, far: false, back: true },
+  { hip: [72, 98], phase: -0.35, far: false, back: false },
+];
+const farLegs = legs.filter((leg) => leg.far);
+const nearLegs = legs.filter((leg) => !leg.far);
+---
+
+<div class="xmas" aria-hidden="true">
+  <div class="flight">
+    <svg class="sleigh-team" viewBox="0 0 600 160">
+      <!-- Sparkle trail -->
+      <g fill="#fbbf24">
+        {
+          [[6, 118], [22, 134], [14, 98], [34, 146], [2, 140]].map(([x, y], i) => (
+            <path
+              class="spark"
+              style={`animation-delay:${-i * 0.23}s`}
+              d={`M${x} ${y - 6}l2 4 4 2-4 2-2 4-2-4-4-2 4-2z`}
+            />
+          ))
+        }
+      </g>
+
+      <!-- Reins -->
+      <path d="M150 84Q200 112 262 84Q322 108 382 84Q442 108 540 66" fill="none" stroke="#92400e" stroke-width="2" />
+
+      <!-- Sleigh and Santa -->
+      <g class="sled">
+        <!-- Gift sack and presents -->
+        <path d="M58 98C30 92 34 58 58 56L54 44L68 50L80 42L76 58C100 66 98 94 82 100Z" fill="#a16207" />
+        <path d="M58 56Q67 61 76 58" fill="none" stroke="#fde68a" stroke-width="3" />
+        <rect x="40" y="72" width="22" height="22" rx="2" fill="#16a34a" />
+        <path d="M51 72v22M40 83h22" stroke="#fde68a" stroke-width="3" />
+
+        <!-- Santa -->
+        <path d="M88 100C86 68 100 58 114 60C130 62 138 76 136 100Z" fill="#dc2626" />
+        <path d="M112 61v39" stroke="#fff" stroke-width="5" />
+        <rect x="90" y="86" width="45" height="8" fill="#1f2937" />
+        <rect x="108" y="85" width="10" height="10" fill="#fbbf24" />
+        <circle cx="113" cy="48" r="14" fill="#fcd5b5" />
+        <path d="M99 50Q98 74 116 76Q132 72 128 52Q114 62 99 50Z" fill="#fff" stroke="#cbd5e1" />
+        <path d="M105 55q8-6 15 0q-8 6-15 0" fill="#f1f5f9" />
+        <circle cx="120" cy="45" r="2" fill="#1f2937" />
+        <circle cx="125" cy="51" r="4" fill="#f4a58a" />
+        <path d="M98 40C100 18 120 14 130 30Q112 28 98 40Z" fill="#dc2626" />
+        <path d="M100 38C88 30 84 36 82 46L100 40Z" fill="#b91c1c" />
+        <path d="M98 40Q112 28 130 38" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" />
+        <circle cx="82" cy="48" r="6" fill="#fff" stroke="#cbd5e1" />
+        <g transform="translate(124 72)">
+          <g class="santa-arm">
+            <path d="M0 0L22 6L30 12" fill="none" stroke="#dc2626" stroke-width="11" stroke-linecap="round" />
+            <circle cx="31" cy="13" r="6" fill="#166534" />
+          </g>
+        </g>
+
+        <!-- Body of the sleigh -->
+        <path d="M30 84Q48 98 90 94L140 92Q156 90 160 74Q176 82 166 108Q156 130 128 130H62Q32 128 30 84Z" fill="#b91c1c" />
+        <path d="M30 84Q48 98 90 94L140 92Q156 90 160 74" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" />
+        <path d="M58 112Q96 124 142 108" fill="none" stroke="#fbbf24" stroke-width="2.5" />
+        <!-- Runners -->
+        <path d="M70 130l-6 14M128 130l6 14" stroke="#b45309" stroke-width="5" />
+        <path d="M34 144H158Q180 142 178 126Q176 118 168 122" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round" />
+      </g>
+
+      {
+        reindeer.map((deer) => (
+          <g transform={`translate(${deer.x} 0)`}>
+            <g class="deer" style={`animation-delay:${deer.delay}s`}>
+              {[farLegs, nearLegs].map((set, layer) => (
+                <>
+                  {layer === 1 && (
+                    <g>
+                      {/* Tail, body and neck */}
+                      <path d="M18 76Q4 66 8 82Q12 90 22 88Z" fill="#fef3c7" />
+                      <ellipse cx="51" cy="87" rx="36" ry="19" fill="#a0622d" />
+                      <path d="M26 98Q50 110 78 96Q56 102 26 98Z" fill="#e7c39a" />
+                      <path d="M66 82L84 52L100 60L86 96Z" fill="#a0622d" />
+                      {/* Antlers */}
+                      <path d="M90 48C80 30 70 28 66 14M80 30L66 30M73 22L76 10M96 48C98 30 110 26 108 12M100 32L112 26M106 22L98 12" fill="none" stroke="#6b3f1d" stroke-width="3.5" stroke-linecap="round" />
+                      {/* Head */}
+                      <path d="M84 50L72 44L86 58Z" fill="#8a5224" />
+                      <ellipse cx="97" cy="58" rx="17" ry="12" transform="rotate(20 97 58)" fill="#a0622d" />
+                      <circle cx="98" cy="53" r="2.5" fill="#1f2937" />
+                      {deer.lead ? (
+                        <circle class="nose" cx="112" cy="65" r="5.5" fill="#ef4444" />
+                      ) : (
+                        <circle cx="112" cy="65" r="4" fill="#3f2a1d" />
+                      )}
+                      {/* Collar and bell */}
+                      <path d="M76 66L94 76" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
+                      <circle cx="88" cy="80" r="4" fill="#fbbf24" />
+                    </g>
+                  )}
+                  {set.map((leg) => (
+                    <g transform={`translate(${leg.hip[0]} ${leg.hip[1]})`}>
+                      <g class={leg.back ? "thigh back" : "thigh front"} style={`animation-delay:${leg.phase + deer.delay}s`}>
+                        <path d="M0 0V22" stroke={leg.far ? "#7c4a21" : "#a0622d"} stroke-width="8" stroke-linecap="round" />
+                        <g transform="translate(0 22)">
+                          <g class={leg.back ? "shin back" : "shin front"} style={`animation-delay:${leg.phase + deer.delay}s`}>
+                            <path d="M0 0V20" stroke={leg.far ? "#7c4a21" : "#8a5224"} stroke-width="5" stroke-linecap="round" />
+                            <path d="M-3 19h7l2 6h-9z" fill="#2b1a0f" />
+                          </g>
+                        </g>
+                      </g>
+                    </g>
+                  ))}
+                </>
+              ))}
+            </g>
+          </g>
+        ))
+      }
+    </svg>
+  </div>
+
+  {/* Two snowmen: one rises from the bottom-left, one leans in from the right. */}
+  {["left", "right"].map((side) => (
+    <div class={`snowman ${side}`}>
+      <svg viewBox="0 0 160 220">
+        <g stroke="#bae6fd" stroke-width="2.5" fill={`url(#snow-${side})`}>
+          <circle cx="80" cy="170" r="52" />
+          <circle cx="80" cy="103" r="37" />
+          <circle cx="80" cy="52" r="29" />
+        </g>
+        <defs>
+          <radialGradient id={`snow-${side}`} cx="0.35" cy="0.3" r="0.75">
+            <stop offset="0.55" stop-color="#ffffff" />
+            <stop offset="1" stop-color="#dbeefc" />
+          </radialGradient>
+        </defs>
+        {/* Arms: one resting, one waving */}
+        <path d="M48 100L20 120L8 114M20 120L14 132" fill="none" stroke="#78431c" stroke-width="4" stroke-linecap="round" />
+        <g transform="translate(112 98)">
+          <g class="wave">
+            <path d="M0 0L28 -22L36 -40M28 -22L44 -26" fill="none" stroke="#78431c" stroke-width="4" stroke-linecap="round" />
+          </g>
+        </g>
+        {/* Face */}
+        <g class="eyes" fill="#1f2937">
+          <circle cx="70" cy="45" r="3.5" />
+          <circle cx="90" cy="45" r="3.5" />
+        </g>
+        <path d="M80 53L108 60L80 62Z" fill="#f97316" />
+        <g fill="#1f2937">
+          {[[66, 66], [73, 71], [82, 73], [91, 70]].map(([x, y]) => <circle cx={x} cy={y} r="2.2" />)}
+          <circle cx="80" cy="100" r="4" />
+          <circle cx="80" cy="116" r="4" />
+        </g>
+        {/* Scarf */}
+        <path d="M55 72Q80 88 105 72L107 83Q80 100 53 83Z" fill="#dc2626" />
+        <path d="M94 85L104 122L90 125L82 90Z" fill="#b91c1c" />
+        {/* Santa hat */}
+        <path d="M54 34C58 4 92 -4 118 26Q96 18 106 34Z" fill="#dc2626" />
+        <path d="M52 34Q80 20 108 34" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" />
+        <circle cx="118" cy="28" r="8" fill="#fff" stroke="#bae6fd" />
+      </svg>
+    </div>
+  ))}
+</div>
+
+<style>
+  .xmas {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 51;
+  }
+
+  /* Santa crosses the screen, then rests off-screen until the next pass. */
+  .flight {
+    position: absolute;
+    top: 62px;
+    left: 0;
+    width: clamp(280px, 34vw, 480px);
+    transform: translateX(-105%);
+    animation: fly 26s linear 2s infinite;
+    filter: drop-shadow(0 6px 8px rgba(14, 116, 144, 0.22));
+  }
+  .flight svg,
+  .snowman svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  @keyframes fly {
+    0% { transform: translate(-105%, 30px) rotate(-3deg); }
+    14% { transform: translate(calc(25vw - 75%), 0) rotate(1deg); }
+    28% { transform: translate(calc(50vw - 50%), 24px) rotate(-1deg); }
+    42% { transform: translate(calc(75vw - 25%), 0) rotate(-3deg); }
+    56%, 100% { transform: translate(105vw, -20px) rotate(-4deg); }
+  }
+
+  .sled { animation: bob 1.4s ease-in-out infinite alternate; }
+  .deer { animation: bob 0.7s ease-in-out infinite alternate; }
+  @keyframes bob {
+    from { transform: translateY(-3px); }
+    to { transform: translateY(3px); }
+  }
+
+  /* Jointed gallop: the hip swings while the knee folds and straightens. */
+  .thigh { animation: swing 0.7s ease-in-out infinite; }
+  .shin.back { animation: knee-back 0.7s ease-in-out infinite; }
+  .shin.front { animation: knee-front 0.7s ease-in-out infinite; }
+  @keyframes swing {
+    0%, 100% { transform: rotate(38deg); }
+    50% { transform: rotate(-38deg); }
+  }
+  @keyframes knee-back {
+    0%, 100% { transform: rotate(10deg); }
+    50% { transform: rotate(-12deg); }
+    75% { transform: rotate(-55deg); }
+  }
+  @keyframes knee-front {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(20deg); }
+    75% { transform: rotate(85deg); }
+  }
+
+  .santa-arm { animation: rein 0.7s ease-in-out infinite alternate; }
+  @keyframes rein {
+    from { transform: rotate(-8deg); }
+    to { transform: rotate(8deg); }
+  }
+  .spark { animation: twinkle 1.1s ease-in-out infinite; }
+  .nose { animation: glow 1.2s ease-in-out infinite alternate; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: 1; }
+  }
+  @keyframes glow {
+    from { filter: drop-shadow(0 0 2px #ef4444); }
+    to { filter: drop-shadow(0 0 9px #ef4444); }
+  }
+
+  .snowman {
+    position: absolute;
+    width: clamp(80px, 10vw, 140px);
+    filter: drop-shadow(0 8px 10px rgba(14, 116, 144, 0.22));
+  }
+  .snowman.left {
+    left: 8px;
+    bottom: -14px;
+    animation: rise 14s ease-in-out 1s infinite both;
+  }
+  /* Kept above the chat button in the bottom-right corner. */
+  .snowman.right {
+    right: -14px;
+    bottom: 110px;
+    animation: lean 14s ease-in-out 8s infinite both;
+  }
+  @keyframes rise {
+    0%, 62%, 100% { transform: translateY(110%) rotate(0deg); }
+    8%, 54% { transform: translateY(0) rotate(5deg); }
+  }
+  @keyframes lean {
+    0%, 62%, 100% { transform: translateX(120%) rotate(0deg); }
+    8%, 54% { transform: translateX(12%) rotate(-24deg); }
+  }
+  .wave { animation: wave 0.9s ease-in-out infinite alternate; }
+  @keyframes wave {
+    from { transform: rotate(-20deg); }
+    to { transform: rotate(18deg); }
+  }
+  .eyes {
+    transform-origin: 80px 45px;
+    animation: blink 4s infinite;
+  }
+  @keyframes blink {
+    0%, 94%, 100% { transform: scaleY(1); }
+    97% { transform: scaleY(0.1); }
+  }
+
+  @media (max-width: 640px) {
+    .flight { width: 280px; }
+    .snowman.right { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .xmas { display: none; }
+  }
+</style>
